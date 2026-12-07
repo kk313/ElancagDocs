@@ -739,7 +739,7 @@ html,.page-docs .table-scroll,.page-docs .sidebar{scrollbar-width:thin;scrollbar
     const updateKey = 'elancag-public-update-3.3.0';
     let updateSeen = false;
     try { updateSeen = localStorage.getItem(updateKey) === 'seen'; } catch {}
-    if (!updateSeen) {
+    if (!updateSeen && !document.querySelector('[data-release-entry]')) {
       const notice = document.createElement('aside');
       notice.className = 'site-update';
       notice.setAttribute('aria-label', 'Обновление Elancag');
@@ -804,9 +804,110 @@ html,.page-docs .table-scroll,.page-docs .sidebar{scrollbar-width:thin;scrollbar
 })();
 </script>
 <!-- public-assets:end -->
+<!-- homepage-news:start -->
+<style data-release-style>
+.release-notice {
+  box-sizing: border-box;
+  width: min(100% - 32px, 920px);
+  margin: 16px auto;
+  padding: clamp(16px, 3vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 12px 20px;
+  border: 1px solid #3c4760;
+  border-inline-start: 4px solid #8997ff;
+  border-radius: 10px;
+  background: #202638;
+  color: #eef2ff;
+  line-height: 1.55;
+}
+.release-notice h2 { font-size: 17px; line-height: 1.35; margin: 0 0 4px; overflow-wrap: anywhere; }
+.release-notice p { margin: 0; color: #d3dcf1; overflow-wrap: anywhere; }
+.release-notice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.release-notice-actions :is(a,button) {
+  box-sizing: border-box;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 10px;
+  border: 1px solid #66769e; border-radius: 7px; color: #eef2ff; background: #303c5b; font: inherit; font-size: 14px;
+}
+.release-notice-actions a { text-decoration: underline; text-underline-offset: 3px; }
+.release-notice-actions button { cursor: pointer; }
+.release-notice-actions :is(a,button):hover { background: #3a486c; }
+.release-notice-actions .release-notice-primary { background: #4a56d5; border-color: #8997ff; }
+.release-notice-actions .release-notice-primary:hover { background: #555fdd; }
+.release-notice :focus-visible { outline: 2px solid #bac5ff; outline-offset: 3px; }
+@media (max-width: 720px) { .release-notice { grid-template-columns: 1fr; } }
+</style>
+<script type="application/json" data-release-entry data-release-surface="public">{"id":"new-web-panel","title":"Новая веб-панель Elancag","summary":"Управляйте сервером с телефона и находите нужные команды через поиск.","archive":"./news.html","panelUrl":"https://elancag-bot-imilkoab.waw0.amvera.tech/"}</script>
+<script data-release-notice>
+document.addEventListener('DOMContentLoaded', () => {
+  const data = document.querySelector('[data-release-entry]');
+  if (!data || document.body.hasAttribute('data-news-archive')) return;
+  const entry = JSON.parse(data.textContent);
+  if (!entry) return;
+
+  const surface = data.dataset.releaseSurface;
+  const key = 'elancag:release-dismissed:' + surface + ':' + entry.id;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem(key) === '1'; }
+  catch { try { dismissed = sessionStorage.getItem(key) === '1'; } catch {} }
+  if (dismissed) return;
+  const remember = () => {
+    try { localStorage.setItem(key,'1'); }
+    catch { try { sessionStorage.setItem(key,'1'); } catch {} }
+  };
+
+  const notice = document.createElement('aside');
+  notice.className = 'release-notice';
+  notice.setAttribute('aria-labelledby','release-title');
+  const copy = document.createElement('div');
+  const title = document.createElement('h2');
+  title.id = 'release-title';
+  title.textContent = entry.title;
+  const summary = document.createElement('p');
+  summary.textContent = entry.summary;
+  copy.append(title,summary);
+
+  const actions = document.createElement('div');
+  actions.className = 'release-notice-actions';
+  const archive = document.createElement('a');
+  archive.href = entry.archive + '#'+entry.id;
+  archive.textContent = 'Читать в новостях';
+  archive.addEventListener('click',remember);
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = entry.closeLabel || 'Закрыть';
+  close.setAttribute('aria-label',entry.closeLabel ? entry.closeLabel + ': закрыть уведомление об обновлении' : 'Закрыть уведомление об обновлении');
+  close.addEventListener('click',()=>{
+    remember();
+    const restoreFocus = document.activeElement === close;
+    notice.remove();
+    if (restoreFocus) {
+      const heading = document.querySelector('main h1, h1');
+      if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
+      else document.querySelector('#guild-trigger, .public-brand')?.focus({preventScroll:true});
+    }
+  });
+  if (entry.panelUrl) {
+    const panel = document.createElement('a');
+    panel.href = entry.panelUrl;
+    panel.className = 'release-notice-primary';
+    panel.textContent = 'Открыть панель';
+    actions.append(panel);
+  }
+  actions.append(archive,close);
+  notice.append(copy,actions);
+  const mount = document.querySelector('[data-release-mount]');
+  if (mount) mount.append(notice);
+  else (document.querySelector('.public-topbar') || document.body.firstElementChild)?.after(notice);
+  window.addEventListener('storage',event=>{
+    if (event.key === key && event.newValue === '1' && !notice.contains(document.activeElement)) notice.remove();
+  });
+});
+</script>
+<!-- homepage-news:end -->
 </head>
 <body class="page-home">
-<header class="public-topbar"><a class="public-brand" href="./index.html" aria-label="Elancag — главная"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%235865f2%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%3Ee%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">Elancag</a><a class="public-invite" data-discord-invite href="https://discord.com/oauth2/authorize?client_id=717768426377969806&amp;permissions=8&amp;scope=bot%20applications.commands">Добавить бота</a><button type="button" class="public-menu-toggle" aria-expanded="false" aria-controls="public-menu-panel" aria-label="Меню сайта"><span aria-hidden="true"></span></button><div class="public-menu-panel" id="public-menu-panel"><nav class="public-links" aria-label="Страницы сайта"><a href="./index.html" aria-current="page">Главная</a><a href="./docs.html">Документация</a><a href="./roadmap.html">Дорожная карта</a></nav></div></header>
+<header class="public-topbar"><a class="public-brand" href="./index.html" aria-label="Elancag — главная"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%235865f2%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%3Ee%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">Elancag</a><a class="public-invite" data-discord-invite href="https://discord.com/oauth2/authorize?client_id=717768426377969806&amp;permissions=8&amp;scope=bot%20applications.commands">Добавить бота</a><button type="button" class="public-menu-toggle" aria-expanded="false" aria-controls="public-menu-panel" aria-label="Меню сайта"><span aria-hidden="true"></span></button><div class="public-menu-panel" id="public-menu-panel"><nav class="public-links" aria-label="Страницы сайта"><a href="./index.html" aria-current="page">Главная</a><a href="./docs.html">Документация</a><a href="./roadmap.html">Дорожная карта</a><a href="./news.html">Новости</a></nav></div></header>
 
 <main class="landing-stage">
   <div class="landing-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div>
