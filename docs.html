@@ -137,7 +137,7 @@ try {
     } catch {}
     for (const anchor of document.querySelectorAll('a[href]')) {
       const target = new URL(anchor.href);
-      if (target.hostname === 'elancag-bot-imilkoab.waw0.amvera.tech') {
+      if (target.hostname === 'panel.elancag.ru') {
         anchor.href = language.link(target.href);
       } else if (target.origin === location.origin && anchor.getAttribute('href').startsWith('./') &&
           /\/(?:index|docs|roadmap|news)(?:\.en)?\.html$/.test(target.pathname)) {
@@ -1284,7 +1284,7 @@ html,.page-docs .table-scroll,.page-docs .sidebar{scrollbar-width:thin;scrollbar
         <p>Если бот уже добавлен на сервер, начни вводить <code>/</code> в любом текстовом канале и Discord покажет список доступных команд.</p>
         <h3>Веб-панель</h3>
         <p>Войдите через Discord, чтобы открыть настройки серверов, которыми вы владеете и на которых установлен Elancag. Настройки команд, рейтинга и мероприятий сохраняются общей кнопкой внизу панели.</p>
-        <p><a href="https://elancag-bot-imilkoab.waw0.amvera.tech/">Открыть веб-панель</a>. Прежняя панель доступна по адресу <a href="https://elancag-bot-imilkoab.waw0.amvera.tech/classic"><code>/classic</code></a>.</p>
+        <p><a href="https://panel.elancag.ru/">Открыть веб-панель</a>. Прежняя панель доступна по адресу <a href="https://panel.elancag.ru/classic"><code>/classic</code></a>.</p>
         <div class="note info">
           <div class="note-icon">💡</div>
           <div>Если команды не появляются — попробуй перезайти в Discord или обнови приложение.</div>

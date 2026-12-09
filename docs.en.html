@@ -137,7 +137,7 @@ try {
     } catch {}
     for (const anchor of document.querySelectorAll('a[href]')) {
       const target = new URL(anchor.href);
-      if (target.hostname === 'elancag-bot-imilkoab.waw0.amvera.tech') {
+      if (target.hostname === 'panel.elancag.ru') {
         anchor.href = language.link(target.href);
       } else if (target.origin === location.origin && anchor.getAttribute('href').startsWith('./') &&
           /\/(?:index|docs|roadmap|news)(?:\.en)?\.html$/.test(target.pathname)) {
@@ -1284,7 +1284,7 @@ html,.page-docs .table-scroll,.page-docs .sidebar{scrollbar-width:thin;scrollbar
         <p>If the bot is on your server, start typing <code>/</code> in any text channel and Discord will show the available commands.</p>
         <h3>Web dashboard</h3>
         <p>Sign in with Discord to open settings for servers you own that have Elancag installed. Use the shared save button at the bottom of the dashboard for commands, rankings, and events.</p>
-        <p><a href="https://elancag-bot-imilkoab.waw0.amvera.tech/">Open the web dashboard</a>. The previous dashboard is available at <a href="https://elancag-bot-imilkoab.waw0.amvera.tech/classic"><code>/classic</code></a>.</p>
+        <p><a href="https://panel.elancag.ru/">Open the web dashboard</a>. The previous dashboard is available at <a href="https://panel.elancag.ru/classic"><code>/classic</code></a>.</p>
         <div class="note info">
           <div class="note-icon">💡</div>
           <div>If commands do not appear, restart Discord or update the app.</div>

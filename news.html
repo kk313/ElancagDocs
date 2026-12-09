@@ -131,7 +131,7 @@
     } catch {}
     for (const anchor of document.querySelectorAll('a[href]')) {
       const target = new URL(anchor.href);
-      if (target.hostname === 'elancag-bot-imilkoab.waw0.amvera.tech') {
+      if (target.hostname === 'panel.elancag.ru') {
         anchor.href = language.link(target.href);
       } else if (target.origin === location.origin && anchor.getAttribute('href').startsWith('./') &&
           /\/(?:index|docs|roadmap|news)(?:\.en)?\.html$/.test(target.pathname)) {
@@ -730,7 +730,7 @@ body[data-news-archive] {
       <p>Владельцам серверов стало проще управлять настройками с телефона, находить команды и настраивать награды.</p>
       <p>После входа через Discord открывается новая панель. На телефоне стало проще переходить между разделами, а поиск по командам помогает быстро найти нужную настройку. Настройки наград занимают меньше места. Если действие не удалось, панель показывает понятное сообщение об ошибке.</p>
       <p>Если вам привычнее прежняя панель, она доступна по адресу /classic.</p>
-      <a class="news-panel-link" href="https://elancag-bot-imilkoab.waw0.amvera.tech/">Открыть панель</a>
+      <a class="news-panel-link" href="https://panel.elancag.ru/">Открыть панель</a>
     </article>
 </main>
 </body>

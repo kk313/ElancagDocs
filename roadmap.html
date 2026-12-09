@@ -137,7 +137,7 @@ try {
     } catch {}
     for (const anchor of document.querySelectorAll('a[href]')) {
       const target = new URL(anchor.href);
-      if (target.hostname === 'elancag-bot-imilkoab.waw0.amvera.tech') {
+      if (target.hostname === 'panel.elancag.ru') {
         anchor.href = language.link(target.href);
       } else if (target.origin === location.origin && anchor.getAttribute('href').startsWith('./') &&
           /\/(?:index|docs|roadmap|news)(?:\.en)?\.html$/.test(target.pathname)) {

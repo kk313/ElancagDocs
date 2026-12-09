@@ -131,7 +131,7 @@
     } catch {}
     for (const anchor of document.querySelectorAll('a[href]')) {
       const target = new URL(anchor.href);
-      if (target.hostname === 'elancag-bot-imilkoab.waw0.amvera.tech') {
+      if (target.hostname === 'panel.elancag.ru') {
         anchor.href = language.link(target.href);
       } else if (target.origin === location.origin && anchor.getAttribute('href').startsWith('./') &&
           /\/(?:index|docs|roadmap|news)(?:\.en)?\.html$/.test(target.pathname)) {
@@ -727,7 +727,7 @@ body[data-news-archive] {
   <article class="news-entry" id="new-web-panel">
           <time datetime="2026-12-07">December 7, 2026</time><h2>The new Elancag dashboard</h2>
           <p>Server owners can now manage settings on mobile, find commands, and configure rewards more easily.</p><p>The new dashboard opens after signing in with Discord. On mobile, switching sections is easier, and command search helps you find the right setting quickly. Reward settings take up less space. If an action fails, the dashboard explains what went wrong.</p><p>You can still use the classic dashboard at /classic.</p>
-          <a class="news-panel-link" href="https://elancag-bot-imilkoab.waw0.amvera.tech/">Open dashboard</a>
+          <a class="news-panel-link" href="https://panel.elancag.ru/">Open dashboard</a>
         </article>
 </main>
 </body>
