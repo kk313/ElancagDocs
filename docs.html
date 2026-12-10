@@ -376,10 +376,11 @@ try {
   .cmd-header {
     display: flex;
     align-items: flex-start;
-    gap: 14px;
-    padding: 20px;
+    gap: 11px;
+    padding: 13px 15px;
     cursor: pointer;
     user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .cmd-icon {
@@ -429,7 +430,7 @@ try {
   .cmd-toggle {
     color: #b6c1ff;
     font: 600 12px/1.4 'Segoe UI', sans-serif;
-    padding: 5px 7px;
+    padding: 3px 6px;
     background: #8395ff17;
     border-radius: 5px;
   }
@@ -439,12 +440,28 @@ try {
   .cmd-header[aria-expanded=true] .cmd-toggle { color: #eef2ff; background: #293962; }
 
   .cmd-body {
-    display: none;
-    padding: 0 20px 20px;
-    border-top: 1px solid var(--border);
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    padding: 0 15px;
+    border-top: 0 solid var(--border);
   }
 
-  .cmd-card.open .cmd-body { display: block; }
+  .cmd-card.open .cmd-body {
+    height: auto;
+    visibility: visible;
+    padding-block: 12px 14px;
+    border-top-width: 1px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      .cmd-body {
+        interpolate-size: allow-keywords;
+        transition: height 180ms ease, padding-block 180ms ease, visibility 0s linear 180ms;
+      }
+      .cmd-card.open .cmd-body { transition-delay: 0s; }
+    }
+  }
 
   /* ─── Usage blocks ──────────────────────────────────────── */
   .usage-block {
@@ -740,7 +757,6 @@ try {
 .page-docs .command-group-title{margin:28px 0 12px}
 html,.page-docs .table-scroll,.page-docs .sidebar{scrollbar-width:thin;scrollbar-color:#637397 transparent}
 :is(.page-docs .cmd-header):focus-visible{outline:2px solid #5865f2;outline-offset:-2px}
-.page-docs .cmd-body{padding-top:20px}
 .page-docs .example+p{margin-top:14px}
 .page-roadmap .col-dot{border:1px solid currentColor;outline:1px solid currentColor;outline-offset:3px}
 .page-roadmap .col--now .col-dot{color:#50824d}
@@ -1110,7 +1126,6 @@ border-radius: 7px;
 font-size: 14px;
 color: #dfe6ef;
 }
-.public-menu-panel .public-links [aria-current=page] { background: #293962; color: #fff; }
 }
 .public-topbar .public-invite {
 display: grid;
@@ -1145,13 +1160,17 @@ background-color: #8395ff17;
 border-radius: 3px;
 }
 .page-docs p a:hover { color: #fff; background-color: #8395ff3d; }
+.page-docs .cmd-header:active { background-color: #8395ff1a; }
 .public-links a { padding: 6px 8px; margin-inline: -4px; border-radius: 6px; }
 .public-menu-panel .public-links a { box-sizing: border-box; margin-inline: 0; }
 @media (max-width: 720px) {
 .public-menu-panel .public-links { justify-content: stretch; }
 }
 .public-links a[aria-current=page],
-.public-topbar .language-control button[aria-pressed=true],
+.public-topbar .language-control button[aria-pressed=true] {
+color: #bec9ff;
+font-weight: 750;
+}
 .public-topbar .public-menu-toggle[aria-expanded=true],
 .docs-menu[aria-expanded=true] {
 color: #f3f5ff;
@@ -1178,10 +1197,11 @@ transform: translateY(-2px);
 }
 }
 :is(.public-links a, .public-invite, .public-menu-toggle, .language-control button,
-.landing .btn, .roadmap-nav a, .docs-menu, .news-panel-link, .page-docs .cmd-header):active {
-transform: translateY(1px) scale(.97);
-transition-duration: 85ms;
+.landing .btn, .roadmap-nav a, .docs-menu, .news-panel-link):active {
+transform: translateY(1px) scale(.98);
+transition-duration: 0s;
 }
+.page-docs .cmd-header:active { transition-duration: 0s; }
 .public-menu-toggle span { transition: transform 160ms ease; }
 .public-menu-toggle[aria-expanded=true] span { transform: rotate(90deg); }
 .public-topbar .language-control .language-arrived {
@@ -1199,8 +1219,8 @@ from { opacity: 0; transform: translateY(-5px); }
 to { opacity: 1; transform: translateY(0); }
 }
 @keyframes public-language-arrived {
-from { background-color: #58669a; transform: scale(.95); }
-to { background-color: #293962; transform: scale(1); }
+from { color: #fff; transform: translateY(1px) scale(.98); }
+to { color: #bec9ff; transform: translateY(0) scale(1); }
 }
 </style>
 <script data-public-script>
@@ -1254,10 +1274,13 @@ to { background-color: #293962; transform: scale(1); }
       });
     }
     document.querySelectorAll('.cmd-header').forEach((header,index)=>{
-      const body=header.closest('.cmd-card').querySelector('.cmd-body');
+      const card=header.closest('.cmd-card');
+      const body=card.querySelector('.cmd-body');
+      const open=card.classList.contains('open');
       body.id=body.id||'command-details-'+index;
       header.setAttribute('aria-controls',body.id);
-      header.setAttribute('aria-expanded',String(header.closest('.cmd-card').classList.contains('open')));
+      header.setAttribute('aria-expanded',String(open));
+      body.inert=!open;
     });
   });
 })();
@@ -1532,7 +1555,7 @@ to { background-color: #293962; transform: scale(1); }
               <span class="cmd-name">/setregion</span>
               <span class="cmd-desc">Изменить регион голосового канала, в котором ты находишься</span>
               <span class="cmd-badges">
-                <span class="badge badge-perm">Manage Channels</span>
+                <span class="badge badge-perm">Управлять каналами</span>
                 <span class="badge badge-cd">кд: 10 сек</span>
               </span>
             </span>
@@ -1614,7 +1637,7 @@ to { background-color: #293962; transform: scale(1); }
               <span class="cmd-name">/setstatus</span>
               <span class="cmd-desc">Установить или очистить статус голосового канала</span>
               <span class="cmd-badges">
-                <span class="badge badge-perm">Manage Channels</span>
+                <span class="badge badge-perm">Управлять каналами</span>
                 <span class="badge badge-cd">кд: 10 сек</span>
               </span>
             </span>
@@ -1686,7 +1709,7 @@ to { background-color: #293962; transform: scale(1); }
               <span class="cmd-name">/rolereact</span>
               <span class="cmd-desc">Привязка ролей к реакциям на сообщения</span>
               <span class="cmd-badges">
-                <span class="badge badge-admin">Manage Roles</span>
+                <span class="badge badge-admin">Управлять ролями</span>
                 <span class="badge badge-cd">кд: 3 сек</span>
                 <span class="badge badge-ephem">виден только тебе</span>
               </span>
@@ -1818,7 +1841,7 @@ to { background-color: #293962; transform: scale(1); }
               <span class="cmd-desc">Настройка системы Discord-логирования на сервере</span>
               <span class="cmd-badges">
                 <span class="badge badge-admin">Владелец или бот-администратор</span>
-                <span class="badge badge-perm">Administrator по умолчанию</span>
+                <span class="badge badge-perm">Право «Администратор» по умолчанию</span>
                 <span class="badge badge-cd">кд: 3 сек</span>
                 <span class="badge badge-ephem">виден только тебе</span>
               </span>
@@ -1981,6 +2004,7 @@ to { background-color: #293962; transform: scale(1); }
   function setCommandOpen(card, open) {
     card.classList.toggle('open', open);
     card.querySelector('.cmd-header').setAttribute('aria-expanded', String(open));
+    card.querySelector('.cmd-body').inert = !open;
   }
 
   function toggle(header) {
