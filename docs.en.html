@@ -38,10 +38,10 @@ try {
   touch-action: manipulation;
 }
 .language-control button:hover { background: #ffffff10; color: #fff; }
-.language-control button[aria-pressed=true] { color: #fff; }
-.language-control button[aria-pressed=true] span {
-  text-decoration: underline solid #aeb8ff 2px;
-  text-underline-offset: 5px;
+.language-control button[aria-pressed=true] {
+  color: #f3f5ff;
+  background: #314166;
+  font-weight: 700;
 }
 .language-control button:focus-visible { outline: 2px solid #c5d0ff; outline-offset: 2px; }
 .language-control svg { flex: none; width: 15px; height: auto; border-radius: 1px; }
@@ -167,7 +167,7 @@ try {
     --red:       #ED4245;
     --orange:    #FAA61A;
     --text:      #e3e8f0;
-    --muted:     #7a8499;
+    --muted:     #aab5cb;
     --mono:      'JetBrains Mono', monospace;
     --sans:      'Onest', sans-serif;
   }
@@ -205,50 +205,15 @@ try {
     gap: 0;
   }
 
-  .sidebar-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0 20px 24px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 16px;
-  }
-
-  .sidebar-logo .icon {
-    width: 36px;
-    height: 36px;
-    background: var(--blurple);
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-
-  .sidebar-logo .name {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--text);
-  }
-
-  .sidebar-logo .ver {
-    font-size: 11px;
-    color: var(--muted);
-    font-family: var(--mono);
-  }
-
   .nav-group {
     padding: 0 12px 4px;
   }
 
   .nav-group-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding: 12px 8px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #d3dbef;
+    padding: 16px 8px 8px;
   }
 
   .nav-link {
@@ -268,7 +233,7 @@ try {
   .nav-link:hover { background: var(--surface2); color: var(--text); }
   .nav-link.active { background: var(--blurple); color: #fff; }
 
-  .nav-link .emoji { font-size: 14px; width: 18px; text-align: center; }
+  .nav-link svg { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
   /* ─── Main ─────────────────────────────────────────────── */
   .main {
@@ -790,7 +755,7 @@ color: #aebde4;
 font: 600 14px/1.4 'Segoe UI', system-ui, sans-serif;
 }
 .page-home .landing .hero-name {
-margin: 0 0 18px;
+margin: 0 0 20px;
 color: #edf1fa;
 font: 760 clamp(52px, 9vw, 104px)/1 'Segoe UI', system-ui, sans-serif;
 letter-spacing: -.065em;
@@ -813,14 +778,14 @@ opacity: 1;
 animation: none;
 }
 .rank-preview {
-padding: 18px;
+padding: 16px;
 border: 1px solid #394354;
-border-radius: 18px;
+border-radius: 16px;
 background: #20242e;
 color: #edf1fa;
 font: 400 14px/1.4 'Segoe UI', system-ui, sans-serif;
 }
-.rank-preview-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.rank-preview-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .rank-preview-head > span:last-child { color: #bac4d6; font-size: 12px; }
 .rank-preview-avatar {
 display: grid;
@@ -840,12 +805,12 @@ padding: 16px;
 background: #2a303d;
 }
 .rank-preview-name { display: block; margin: 8px 0 12px; font-size: 25px; }
-.rank-preview-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.rank-preview-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .rank-preview-metrics div { padding: 8px; background: #20242e; border-radius: 6px; }
 .rank-preview-metrics strong { display: block; font-size: clamp(14px, 2vw, 21px); }
 .rank-preview-metrics span, .rank-preview-progress { color: #bac4d6; font-size: 11px; }
-.rank-preview-progress { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-top: 14px; }
-.rank-preview progress { display: block; width: 100%; height: 8px; margin-top: 7px; accent-color: #8089ff; }
+.rank-preview-progress { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-top: 16px; }
+.rank-preview progress { display: block; width: 100%; height: 8px; margin-top: 8px; accent-color: #8089ff; }
 :is(.landing .btn, .docs-menu, .roadmap-nav a):focus-visible {
 outline: 2px solid #8492ff;
 outline-offset: 4px;
@@ -877,7 +842,16 @@ animation: none;
 opacity: 1;
 }
 .page-roadmap .card-desc { font: 400 14px/1.55 'Segoe UI', system-ui, sans-serif; }
-.page-roadmap .cs-live { display: none; }
+.page-roadmap .col { border-color: var(--rim); overflow: clip; }
+.page-roadmap .col-body { gap: 0; padding: 0 20px; }
+.page-roadmap .card { padding: 20px 0; border: 0; background: transparent; border-radius: 0; }
+.page-roadmap .card + .card { border-top: 1px solid var(--rim); }
+.page-roadmap .card-desc { color: #b7c3d7; }
+.page-roadmap .tag-pill { background: none; padding: 0; border: 0; color: #aebafa; font-size: 12px; }
+.page-roadmap .card-tags { gap: 12px; }
+.page-roadmap .col-title { text-transform: none; letter-spacing: normal; font-size: 15px; }
+.page-roadmap .col-dot { box-shadow: none; }
+.rank-preview-metrics { font-variant-numeric: tabular-nums; }
 @media (max-width: 720px) {
 }
 @media (max-width: 768px) {
@@ -895,7 +869,6 @@ padding: 8px;
 border: 1px solid var(--border);
 border-radius: 10px;
 }
-.page-docs #docs-navigation .sidebar-logo { display: none; }
 .page-docs #docs-navigation .nav-link { white-space: normal; }
 }
 /* The landing composition keeps the decorative light behind interactive content. */
@@ -906,41 +879,17 @@ z-index: -1;
 overflow: hidden;
 pointer-events: none;
 }
-.landing-atmosphere::before {
-content: "";
-position: absolute;
-inset: 0;
-background: radial-gradient(circle, var(--orbit) 1px, transparent 1.5px) 0 0 / 25px 25px;
-opacity: .33;
-}
-.landing-atmosphere i {
-position: absolute;
-top: 50%;
-width: min(66%, 710px);
-aspect-ratio: 1.55;
-border: 1px solid color-mix(in srgb, var(--orbit) 37%, transparent);
-border-radius: 50%;
-transform: translate(-50%, -50%) rotate(-24deg);
-}
-.landing-atmosphere i:nth-child(2) {
-width: min(59%, 635px);
-transform: translate(-50%, -50%) rotate(23deg);
-}
-.landing-atmosphere i:nth-child(3) {
-width: min(46%, 520px);
-transform: translate(-50%, -50%) rotate(-53deg);
-}
 .page-home .landing .hero-name {
 font-size: clamp(64px, 10.6vw, 126px);
 letter-spacing: -.073em;
 color: #f1f3ff;
-text-shadow: 0 10px 54px #6579ff62;
+text-shadow: none;
 }
 .page-home .landing .subtitle { color: #bbc6e2; max-width: 32ch; }
 .page-home .landing-context {
 display: inline-flex;
 align-items: center;
-gap: 9px;
+gap: 8px;
 margin-bottom: 16px;
 padding: 6px 11px;
 border: 1px solid #8798f34a;
@@ -952,13 +901,12 @@ width: 7px;
 height: 7px;
 border-radius: 50%;
 background: #9aa7ff;
-box-shadow: 0 0 14px #8f9bff;
 }
 .rank-preview {
 margin-inline: clamp(0px, 1.8vw, 20px);
 border-color: #6875bd;
 background: linear-gradient(145deg, #343b58, #1d2231 70%);
-box-shadow: 0 25px 70px #090d228f, 0 0 55px #5865f22c;
+box-shadow: 0 16px 40px #090d2250;
 }
 .rank-preview-card { background: #272e41; }
 @media (max-width: 720px) {
@@ -978,8 +926,6 @@ isolation: isolate;
 flex: 1;
 display: grid;
 align-items: center;
---orbit: #8f9bff;
---flare: #5666f2;
 }
 .page-home .landing-stage .landing {
 width: 100%;
@@ -993,15 +939,8 @@ text-align: start;
 padding-inline: clamp(24px,5vw,72px);
 }
 .landing-atmosphere {
---orbit-center: calc(50% + min(23vw, 290px));
-background:
-radial-gradient(ellipse 490px 390px at var(--orbit-center) 50%, color-mix(in srgb, var(--flare) 32%, transparent), transparent),
-radial-gradient(ellipse 490px 365px at calc(50% - min(22vw, 280px)) 39%, color-mix(in srgb, var(--orbit) 14%, transparent), transparent);
+background: radial-gradient(ellipse 500px 380px at calc(50% + min(23vw, 290px)) 50%, #5865f22b, transparent);
 }
-.landing-atmosphere::before {
-mask-image: radial-gradient(ellipse 620px 430px at var(--orbit-center) 50%, #000 3%, transparent);
-}
-.landing-atmosphere i { left: var(--orbit-center); }
 .page-home .landing .hero-name { padding: 0; }
 .rank-preview progress {
 appearance: none;
@@ -1030,16 +969,14 @@ min-height: 0;
 .page-home .landing-stage .landing {
 grid-template-columns: minmax(0,1fr);
 max-width: 540px;
-padding: 25px clamp(14px, 4vw, 24px) 30px;
-gap: 18px;
+padding: 32px clamp(16px, 4vw, 24px) 32px;
+gap: 20px;
 }
-.landing-atmosphere { --orbit-center: 50%; }
-.landing-atmosphere i { top: 69%; width: 87%; }
-.landing-atmosphere i:nth-child(2) { width: 79%; }
-.landing-atmosphere i:nth-child(3) { width: 65%; }
+.landing-stage { align-items: start; padding-top: clamp(0px, 5svh - 24px, 32px); }
+.landing-atmosphere { background: radial-gradient(ellipse 90% 36% at 50% 70%, #5865f224, transparent); }
 .page-home .landing .hero-name { margin-bottom: 10px; font-size: clamp(52px, 14vw, 84px); }
 .page-home .landing .subtitle { margin-bottom: 16px; max-width: 38ch; }
-.page-home .landing-context { margin-bottom: 9px; }
+.page-home .landing-context { margin-bottom: 8px; }
 .page-home .landing .cta {
 display: grid;
 grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -1058,7 +995,7 @@ text-align: center;
 white-space: normal;
 }
 .rank-preview { padding: 12px; }
-.rank-preview-head { margin-bottom: 9px; }
+.rank-preview-head { margin-bottom: 8px; }
 .rank-preview-card { padding: 12px; }
 .rank-preview-name { margin: 0 0 8px; font-size: 21px; }
 .rank-preview-metrics { gap: 5px; }
@@ -1166,8 +1103,7 @@ border-radius: 3px;
 @media (max-width: 720px) {
 .public-menu-panel .public-links { justify-content: stretch; }
 }
-.public-links a[aria-current=page],
-.public-topbar .language-control button[aria-pressed=true] {
+.public-links a[aria-current=page] {
 color: #bec9ff;
 font-weight: 750;
 }
@@ -1177,7 +1113,6 @@ color: #f3f5ff;
 background-color: #293962;
 box-shadow: inset 0 0 0 1px #8e9df34d;
 }
-.public-topbar .language-control button[aria-pressed=true] span { text-decoration: none; }
 .roadmap-nav a:hover, .docs-menu:hover, .public-links a:hover,
 .public-topbar .public-menu-toggle:hover, .public-topbar .language-control button:hover {
 background-color: #314166;
@@ -1295,36 +1230,26 @@ to { color: #bec9ff; transform: translateY(0) scale(1); }
       <button type="button" class="docs-menu" aria-controls="docs-navigation" aria-expanded="false">Contents</button>
   <!-- Sidebar -->
   <nav class="sidebar" id="docs-navigation" aria-label="Documentation contents">
-    <div class="sidebar-logo">
-      <a href="./index.html" style="text-decoration:none;display:contents;">
-        <div class="icon" title="Home" style="cursor:pointer;">🤖</div>
-      </a>
-      <div>
-        <div class="name">Elancag</div>
-        <div class="ver">Build <span data-build-version>v3.3.0</span></div>
-      </div>
-    </div>
-
     <div class="nav-group">
       <div class="nav-group-label">Getting started</div>
-      <a class="nav-link" href="#start"><span class="emoji" aria-hidden="true">🚀</span> Quick start</a>
-      <a class="nav-link" href="#invoke"><span class="emoji" aria-hidden="true">⌨️</span> Calling the bot</a>
+      <a class="nav-link" href="#start"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z"/></svg> Quick start</a>
+      <a class="nav-link" href="#invoke"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 4l4 4-4 4m6 0h6"/></svg> Calling the bot</a>
     </div>
 
-    <div class="nav-group"><div class="nav-group-label">Commands</div><a class="nav-link" href="#cmd-ping"><span class="emoji" aria-hidden="true">🏓</span> /ping</a>
-<a class="nav-link" href="#cmd-help"><span class="emoji" aria-hidden="true">📖</span> /help</a>
-<a class="nav-link" href="#cmd-rank"><span class="emoji" aria-hidden="true">🏆</span> /rank</a>
-<a class="nav-link" href="#cmd-setregion"><span class="emoji" aria-hidden="true">🌍</span> /setregion</a>
-<a class="nav-link" href="#cmd-setstatus"><span class="emoji" aria-hidden="true">💬</span> /setstatus</a>
-<a class="nav-link" href="#cmd-rolereact"><span class="emoji" aria-hidden="true">⭐</span> /rolereact</a>
-<a class="nav-link" href="#cmd-settings"><span class="emoji" aria-hidden="true">⚙️</span> /settings</a>
-<a class="nav-link" href="#cmd-log"><span class="emoji" aria-hidden="true">📋</span> /log</a></div>
+    <div class="nav-group"><div class="nav-group-label">Commands</div><a class="nav-link" href="#cmd-ping">/ping</a>
+<a class="nav-link" href="#cmd-help">/help</a>
+<a class="nav-link" href="#cmd-rank">/rank</a>
+<a class="nav-link" href="#cmd-setregion">/setregion</a>
+<a class="nav-link" href="#cmd-setstatus">/setstatus</a>
+<a class="nav-link" href="#cmd-rolereact">/rolereact</a>
+<a class="nav-link" href="#cmd-settings">/settings</a>
+<a class="nav-link" href="#cmd-log">/log</a></div>
     <div class="nav-group">
       <div class="nav-group-label">More</div>
-      <a class="nav-link" href="#systems"><span class="emoji" aria-hidden="true">🤖</span> Systems</a>
-      <a class="nav-link" href="#access"><span class="emoji" aria-hidden="true">🔒</span> Permissions and access</a>
-      <a class="nav-link" href="#cooldown"><span class="emoji" aria-hidden="true">⏳</span> Cooldowns</a>
-      <a class="nav-link" href="#regions"><span class="emoji" aria-hidden="true">🌐</span> Region list</a>
+      <a class="nav-link" href="#systems"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12v4H2zM2 9h12v4H2z"/></svg> Systems</a>
+      <a class="nav-link" href="#access"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 7h10v7H3zM5 7V5a3 3 0 016 0v2"/></svg> Permissions and access</a>
+      <a class="nav-link" href="#cooldown"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1a7 7 0 100 14A7 7 0 108 1M8 4v4l3 2"/></svg> Cooldowns</a>
+      <a class="nav-link" href="#regions"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1a7 7 0 100 14A7 7 0 108 1M1 8h14M8 1Q2 8 8 15Q14 8 8 1"/></svg> Region list</a>
     </div>
   </nav>
 
@@ -1332,7 +1257,7 @@ to { color: #bec9ff; transform: translateY(0) scale(1); }
   <div class="main">
 
     <div class="hero">
-      <div class="hero-tag">📖 Guide · <span data-build-version>v3.3.0</span></div>
+      <div class="hero-tag">Guide · <span data-build-version>v3.3.0</span></div>
       <h1>Elancag documentation</h1>
       <p>Slash commands, voice utilities, reaction roles, logging, ranking, and server settings in Discord.</p>
     </div>
@@ -1511,7 +1436,7 @@ to { color: #bec9ff; transform: translateY(0) scale(1); }
               </div>
               <div class="usage-row">
                 <span class="usage-type type-slash">SLASH</span>
-                <div class="usage-cmd">/rank profile user:@Мария — another member’s profile</div>
+                <div class="usage-cmd">/rank profile user:@Maria — another member’s profile</div>
               </div>
               <div class="usage-row">
                 <span class="usage-type type-slash">SLASH</span>
@@ -1522,9 +1447,9 @@ to { color: #bec9ff; transform: translateY(0) scale(1); }
             <div class="example">
               <div class="example-header"><div class="dot"></div> Example reply</div>
               <div class="example-body">
-                <div class="ex-msg"><span class="user">@Мария</span> → <span class="cmd">/rank profile</span></div>
+                <div class="ex-msg"><span class="user">@Maria</span> → <span class="cmd">/rank profile</span></div>
                 <div class="ex-reply">
-                  <div class="ex-embed-title">🏆 Мария</div>
+                  <div class="ex-embed-title">🏆 Maria</div>
                   <div class="ex-embed-body">
                     Level 3 · rank #2 · 1,260 XP<br>
                     340 XP to the next level<br>

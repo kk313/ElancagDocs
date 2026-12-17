@@ -32,10 +32,10 @@
   touch-action: manipulation;
 }
 .language-control button:hover { background: #ffffff10; color: #fff; }
-.language-control button[aria-pressed=true] { color: #fff; }
-.language-control button[aria-pressed=true] span {
-  text-decoration: underline solid #aeb8ff 2px;
-  text-underline-offset: 5px;
+.language-control button[aria-pressed=true] {
+  color: #f3f5ff;
+  background: #314166;
+  font-weight: 700;
 }
 .language-control button:focus-visible { outline: 2px solid #c5d0ff; outline-offset: 2px; }
 .language-control svg { flex: none; width: 15px; height: auto; border-radius: 1px; }
@@ -208,7 +208,7 @@ color: #aebde4;
 font: 600 14px/1.4 'Segoe UI', system-ui, sans-serif;
 }
 .page-home .landing .hero-name {
-margin: 0 0 18px;
+margin: 0 0 20px;
 color: #edf1fa;
 font: 760 clamp(52px, 9vw, 104px)/1 'Segoe UI', system-ui, sans-serif;
 letter-spacing: -.065em;
@@ -231,14 +231,14 @@ opacity: 1;
 animation: none;
 }
 .rank-preview {
-padding: 18px;
+padding: 16px;
 border: 1px solid #394354;
-border-radius: 18px;
+border-radius: 16px;
 background: #20242e;
 color: #edf1fa;
 font: 400 14px/1.4 'Segoe UI', system-ui, sans-serif;
 }
-.rank-preview-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.rank-preview-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .rank-preview-head > span:last-child { color: #bac4d6; font-size: 12px; }
 .rank-preview-avatar {
 display: grid;
@@ -258,12 +258,12 @@ padding: 16px;
 background: #2a303d;
 }
 .rank-preview-name { display: block; margin: 8px 0 12px; font-size: 25px; }
-.rank-preview-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.rank-preview-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .rank-preview-metrics div { padding: 8px; background: #20242e; border-radius: 6px; }
 .rank-preview-metrics strong { display: block; font-size: clamp(14px, 2vw, 21px); }
 .rank-preview-metrics span, .rank-preview-progress { color: #bac4d6; font-size: 11px; }
-.rank-preview-progress { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-top: 14px; }
-.rank-preview progress { display: block; width: 100%; height: 8px; margin-top: 7px; accent-color: #8089ff; }
+.rank-preview-progress { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-top: 16px; }
+.rank-preview progress { display: block; width: 100%; height: 8px; margin-top: 8px; accent-color: #8089ff; }
 :is(.landing .btn, .docs-menu, .roadmap-nav a):focus-visible {
 outline: 2px solid #8492ff;
 outline-offset: 4px;
@@ -295,7 +295,16 @@ animation: none;
 opacity: 1;
 }
 .page-roadmap .card-desc { font: 400 14px/1.55 'Segoe UI', system-ui, sans-serif; }
-.page-roadmap .cs-live { display: none; }
+.page-roadmap .col { border-color: var(--rim); overflow: clip; }
+.page-roadmap .col-body { gap: 0; padding: 0 20px; }
+.page-roadmap .card { padding: 20px 0; border: 0; background: transparent; border-radius: 0; }
+.page-roadmap .card + .card { border-top: 1px solid var(--rim); }
+.page-roadmap .card-desc { color: #b7c3d7; }
+.page-roadmap .tag-pill { background: none; padding: 0; border: 0; color: #aebafa; font-size: 12px; }
+.page-roadmap .card-tags { gap: 12px; }
+.page-roadmap .col-title { text-transform: none; letter-spacing: normal; font-size: 15px; }
+.page-roadmap .col-dot { box-shadow: none; }
+.rank-preview-metrics { font-variant-numeric: tabular-nums; }
 @media (max-width: 720px) {
 }
 @media (max-width: 768px) {
@@ -313,7 +322,6 @@ padding: 8px;
 border: 1px solid var(--border);
 border-radius: 10px;
 }
-.page-docs #docs-navigation .sidebar-logo { display: none; }
 .page-docs #docs-navigation .nav-link { white-space: normal; }
 }
 /* The landing composition keeps the decorative light behind interactive content. */
@@ -324,41 +332,17 @@ z-index: -1;
 overflow: hidden;
 pointer-events: none;
 }
-.landing-atmosphere::before {
-content: "";
-position: absolute;
-inset: 0;
-background: radial-gradient(circle, var(--orbit) 1px, transparent 1.5px) 0 0 / 25px 25px;
-opacity: .33;
-}
-.landing-atmosphere i {
-position: absolute;
-top: 50%;
-width: min(66%, 710px);
-aspect-ratio: 1.55;
-border: 1px solid color-mix(in srgb, var(--orbit) 37%, transparent);
-border-radius: 50%;
-transform: translate(-50%, -50%) rotate(-24deg);
-}
-.landing-atmosphere i:nth-child(2) {
-width: min(59%, 635px);
-transform: translate(-50%, -50%) rotate(23deg);
-}
-.landing-atmosphere i:nth-child(3) {
-width: min(46%, 520px);
-transform: translate(-50%, -50%) rotate(-53deg);
-}
 .page-home .landing .hero-name {
 font-size: clamp(64px, 10.6vw, 126px);
 letter-spacing: -.073em;
 color: #f1f3ff;
-text-shadow: 0 10px 54px #6579ff62;
+text-shadow: none;
 }
 .page-home .landing .subtitle { color: #bbc6e2; max-width: 32ch; }
 .page-home .landing-context {
 display: inline-flex;
 align-items: center;
-gap: 9px;
+gap: 8px;
 margin-bottom: 16px;
 padding: 6px 11px;
 border: 1px solid #8798f34a;
@@ -370,13 +354,12 @@ width: 7px;
 height: 7px;
 border-radius: 50%;
 background: #9aa7ff;
-box-shadow: 0 0 14px #8f9bff;
 }
 .rank-preview {
 margin-inline: clamp(0px, 1.8vw, 20px);
 border-color: #6875bd;
 background: linear-gradient(145deg, #343b58, #1d2231 70%);
-box-shadow: 0 25px 70px #090d228f, 0 0 55px #5865f22c;
+box-shadow: 0 16px 40px #090d2250;
 }
 .rank-preview-card { background: #272e41; }
 @media (max-width: 720px) {
@@ -396,8 +379,6 @@ isolation: isolate;
 flex: 1;
 display: grid;
 align-items: center;
---orbit: #8f9bff;
---flare: #5666f2;
 }
 .page-home .landing-stage .landing {
 width: 100%;
@@ -411,15 +392,8 @@ text-align: start;
 padding-inline: clamp(24px,5vw,72px);
 }
 .landing-atmosphere {
---orbit-center: calc(50% + min(23vw, 290px));
-background:
-radial-gradient(ellipse 490px 390px at var(--orbit-center) 50%, color-mix(in srgb, var(--flare) 32%, transparent), transparent),
-radial-gradient(ellipse 490px 365px at calc(50% - min(22vw, 280px)) 39%, color-mix(in srgb, var(--orbit) 14%, transparent), transparent);
+background: radial-gradient(ellipse 500px 380px at calc(50% + min(23vw, 290px)) 50%, #5865f22b, transparent);
 }
-.landing-atmosphere::before {
-mask-image: radial-gradient(ellipse 620px 430px at var(--orbit-center) 50%, #000 3%, transparent);
-}
-.landing-atmosphere i { left: var(--orbit-center); }
 .page-home .landing .hero-name { padding: 0; }
 .rank-preview progress {
 appearance: none;
@@ -448,16 +422,14 @@ min-height: 0;
 .page-home .landing-stage .landing {
 grid-template-columns: minmax(0,1fr);
 max-width: 540px;
-padding: 25px clamp(14px, 4vw, 24px) 30px;
-gap: 18px;
+padding: 32px clamp(16px, 4vw, 24px) 32px;
+gap: 20px;
 }
-.landing-atmosphere { --orbit-center: 50%; }
-.landing-atmosphere i { top: 69%; width: 87%; }
-.landing-atmosphere i:nth-child(2) { width: 79%; }
-.landing-atmosphere i:nth-child(3) { width: 65%; }
+.landing-stage { align-items: start; padding-top: clamp(0px, 5svh - 24px, 32px); }
+.landing-atmosphere { background: radial-gradient(ellipse 90% 36% at 50% 70%, #5865f224, transparent); }
 .page-home .landing .hero-name { margin-bottom: 10px; font-size: clamp(52px, 14vw, 84px); }
 .page-home .landing .subtitle { margin-bottom: 16px; max-width: 38ch; }
-.page-home .landing-context { margin-bottom: 9px; }
+.page-home .landing-context { margin-bottom: 8px; }
 .page-home .landing .cta {
 display: grid;
 grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -476,7 +448,7 @@ text-align: center;
 white-space: normal;
 }
 .rank-preview { padding: 12px; }
-.rank-preview-head { margin-bottom: 9px; }
+.rank-preview-head { margin-bottom: 8px; }
 .rank-preview-card { padding: 12px; }
 .rank-preview-name { margin: 0 0 8px; font-size: 21px; }
 .rank-preview-metrics { gap: 5px; }
@@ -584,8 +556,7 @@ border-radius: 3px;
 @media (max-width: 720px) {
 .public-menu-panel .public-links { justify-content: stretch; }
 }
-.public-links a[aria-current=page],
-.public-topbar .language-control button[aria-pressed=true] {
+.public-links a[aria-current=page] {
 color: #bec9ff;
 font-weight: 750;
 }
@@ -595,7 +566,6 @@ color: #f3f5ff;
 background-color: #293962;
 box-shadow: inset 0 0 0 1px #8e9df34d;
 }
-.public-topbar .language-control button[aria-pressed=true] span { text-decoration: none; }
 .roadmap-nav a:hover, .docs-menu:hover, .public-links a:hover,
 .public-topbar .public-menu-toggle:hover, .public-topbar .language-control button:hover {
 background-color: #314166;
@@ -662,16 +632,16 @@ color: #eef2ff;
 padding: clamp(16px, 3vw, 28px);
 border: 1px solid #3c4760;
 border-inline-start: 4px solid #8997ff;
-border-radius: 10px;
+border-radius: 12px;
 background: #202638;
 line-height: 1.55;
 }
 .news-entry { scroll-margin-block-start: 100px; }
 .news-entry + .news-entry { margin-block-start: 16px; }
 .news-entry:target { border-color: #9faaff; }
-.news-entry time { display: block; color: #bdc9df; font-size: 14px; margin-block-end: 6px; }
-.news-entry h2 { font-size: clamp(21px, 3.2vw, 28px); line-height: 1.24; }
-.news-entry p { margin: 10px 0 0; color: #d3dcf1; overflow-wrap: anywhere; }
+.news-entry time { display: block; color: #bdc9df; font-size: 14px; margin-block-end: 8px; }
+.news-entry h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; text-wrap: balance; color: #f5f7ff; }
+.news-entry p { margin: 12px 0 0; color: #d3dcf1; overflow-wrap: anywhere; }
 .news-entry .news-panel-link {
 box-sizing: border-box;
 display: inline-flex; align-items: center; min-height: 34px; padding: 3px 10px;
@@ -753,7 +723,9 @@ margin-block-start: 12px;
 <body data-news-archive>
 <a class="news-skip" href="#news">К новостям</a>
 <header class="public-topbar">
-  <a class="public-brand" href="./index.html" aria-label="Elancag — главная"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%235865f2%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Segoe UI,Arial,sans-serif%22 font-size=%2248%22 font-weight=%22700%22 fill=%22%23fff%22%3Ee%3C/text%3E%3C/svg%3E" alt="" width="32" height="32">Elancag</a><button type="button" class="public-menu-toggle" aria-expanded="false" aria-controls="public-menu-panel" aria-label="Меню сайта"><span aria-hidden="true"></span></button>
+  <a class="public-brand" href="./index.html" aria-label="Elancag — главная"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%235865f2%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Segoe UI,Arial,sans-serif%22 font-size=%2248%22 font-weight=%22700%22 fill=%22%23fff%22%3Ee%3C/text%3E%3C/svg%3E" alt="" width="32" height="32">Elancag</a>
+  
+  <button type="button" class="public-menu-toggle" aria-expanded="false" aria-controls="public-menu-panel" aria-label="Меню сайта"><span aria-hidden="true"></span></button>
   <div class="public-menu-panel" id="public-menu-panel">
     <nav class="public-links" aria-label="Страницы сайта">
       <a href="./index.html">Главная</a>
@@ -769,9 +741,9 @@ margin-block-start: 12px;
     <h1>Новости Elancag</h1>
     <p>Обновления бота и веб-панели.</p>
   </header>
-  <article class="news-entry" id="new-web-panel">
+  <article class="news-entry" id="new-web-panel" aria-labelledby="title-new-web-panel">
       <time datetime="2026-12-07">7 декабря 2026 г.</time>
-      <h2>Новая веб-панель Elancag</h2>
+      <h2 id="title-new-web-panel">Новая веб-панель Elancag</h2>
       <p>Владельцам серверов стало проще управлять настройками с телефона, находить команды и настраивать награды.</p>
       <p>После входа через Discord открывается новая панель. На телефоне стало проще переходить между разделами, а поиск по командам помогает быстро найти нужную настройку. Настройки наград занимают меньше места. Если действие не удалось, панель показывает понятное сообщение об ошибке.</p>
       <p>Если вам привычнее прежняя панель, она доступна по адресу /classic.</p>

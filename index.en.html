@@ -38,10 +38,10 @@ try {
   touch-action: manipulation;
 }
 .language-control button:hover { background: #ffffff10; color: #fff; }
-.language-control button[aria-pressed=true] { color: #fff; }
-.language-control button[aria-pressed=true] span {
-  text-decoration: underline solid #aeb8ff 2px;
-  text-underline-offset: 5px;
+.language-control button[aria-pressed=true] {
+  color: #f3f5ff;
+  background: #314166;
+  font-weight: 700;
 }
 .language-control button:focus-visible { outline: 2px solid #c5d0ff; outline-offset: 2px; }
 .language-control svg { flex: none; width: 15px; height: auto; border-radius: 1px; }
@@ -341,13 +341,13 @@ body::after {
 .btn-primary {
   background: var(--blurple);
   color: #fff;
-  box-shadow: 0 0 0 0 var(--glow), 0 4px 20px rgba(88,101,242,.3);
+  box-shadow: 0 2px 8px #0003;
 }
 
 .btn-primary:hover {
   background: var(--blurple-h);
   transform: translateY(-2px);
-  box-shadow: 0 0 0 6px rgba(88,101,242,.12), 0 8px 32px rgba(88,101,242,.45);
+  box-shadow: 0 2px 8px #0003;
 }
 
 /* Secondary — docs */
@@ -470,7 +470,7 @@ color: #aebde4;
 font: 600 14px/1.4 'Segoe UI', system-ui, sans-serif;
 }
 .page-home .landing .hero-name {
-margin: 0 0 18px;
+margin: 0 0 20px;
 color: #edf1fa;
 font: 760 clamp(52px, 9vw, 104px)/1 'Segoe UI', system-ui, sans-serif;
 letter-spacing: -.065em;
@@ -493,14 +493,14 @@ opacity: 1;
 animation: none;
 }
 .rank-preview {
-padding: 18px;
+padding: 16px;
 border: 1px solid #394354;
-border-radius: 18px;
+border-radius: 16px;
 background: #20242e;
 color: #edf1fa;
 font: 400 14px/1.4 'Segoe UI', system-ui, sans-serif;
 }
-.rank-preview-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.rank-preview-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .rank-preview-head > span:last-child { color: #bac4d6; font-size: 12px; }
 .rank-preview-avatar {
 display: grid;
@@ -520,12 +520,12 @@ padding: 16px;
 background: #2a303d;
 }
 .rank-preview-name { display: block; margin: 8px 0 12px; font-size: 25px; }
-.rank-preview-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.rank-preview-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .rank-preview-metrics div { padding: 8px; background: #20242e; border-radius: 6px; }
 .rank-preview-metrics strong { display: block; font-size: clamp(14px, 2vw, 21px); }
 .rank-preview-metrics span, .rank-preview-progress { color: #bac4d6; font-size: 11px; }
-.rank-preview-progress { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-top: 14px; }
-.rank-preview progress { display: block; width: 100%; height: 8px; margin-top: 7px; accent-color: #8089ff; }
+.rank-preview-progress { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-top: 16px; }
+.rank-preview progress { display: block; width: 100%; height: 8px; margin-top: 8px; accent-color: #8089ff; }
 :is(.landing .btn, .docs-menu, .roadmap-nav a):focus-visible {
 outline: 2px solid #8492ff;
 outline-offset: 4px;
@@ -557,7 +557,16 @@ animation: none;
 opacity: 1;
 }
 .page-roadmap .card-desc { font: 400 14px/1.55 'Segoe UI', system-ui, sans-serif; }
-.page-roadmap .cs-live { display: none; }
+.page-roadmap .col { border-color: var(--rim); overflow: clip; }
+.page-roadmap .col-body { gap: 0; padding: 0 20px; }
+.page-roadmap .card { padding: 20px 0; border: 0; background: transparent; border-radius: 0; }
+.page-roadmap .card + .card { border-top: 1px solid var(--rim); }
+.page-roadmap .card-desc { color: #b7c3d7; }
+.page-roadmap .tag-pill { background: none; padding: 0; border: 0; color: #aebafa; font-size: 12px; }
+.page-roadmap .card-tags { gap: 12px; }
+.page-roadmap .col-title { text-transform: none; letter-spacing: normal; font-size: 15px; }
+.page-roadmap .col-dot { box-shadow: none; }
+.rank-preview-metrics { font-variant-numeric: tabular-nums; }
 @media (max-width: 720px) {
 }
 @media (max-width: 768px) {
@@ -575,7 +584,6 @@ padding: 8px;
 border: 1px solid var(--border);
 border-radius: 10px;
 }
-.page-docs #docs-navigation .sidebar-logo { display: none; }
 .page-docs #docs-navigation .nav-link { white-space: normal; }
 }
 /* The landing composition keeps the decorative light behind interactive content. */
@@ -586,41 +594,17 @@ z-index: -1;
 overflow: hidden;
 pointer-events: none;
 }
-.landing-atmosphere::before {
-content: "";
-position: absolute;
-inset: 0;
-background: radial-gradient(circle, var(--orbit) 1px, transparent 1.5px) 0 0 / 25px 25px;
-opacity: .33;
-}
-.landing-atmosphere i {
-position: absolute;
-top: 50%;
-width: min(66%, 710px);
-aspect-ratio: 1.55;
-border: 1px solid color-mix(in srgb, var(--orbit) 37%, transparent);
-border-radius: 50%;
-transform: translate(-50%, -50%) rotate(-24deg);
-}
-.landing-atmosphere i:nth-child(2) {
-width: min(59%, 635px);
-transform: translate(-50%, -50%) rotate(23deg);
-}
-.landing-atmosphere i:nth-child(3) {
-width: min(46%, 520px);
-transform: translate(-50%, -50%) rotate(-53deg);
-}
 .page-home .landing .hero-name {
 font-size: clamp(64px, 10.6vw, 126px);
 letter-spacing: -.073em;
 color: #f1f3ff;
-text-shadow: 0 10px 54px #6579ff62;
+text-shadow: none;
 }
 .page-home .landing .subtitle { color: #bbc6e2; max-width: 32ch; }
 .page-home .landing-context {
 display: inline-flex;
 align-items: center;
-gap: 9px;
+gap: 8px;
 margin-bottom: 16px;
 padding: 6px 11px;
 border: 1px solid #8798f34a;
@@ -632,13 +616,12 @@ width: 7px;
 height: 7px;
 border-radius: 50%;
 background: #9aa7ff;
-box-shadow: 0 0 14px #8f9bff;
 }
 .rank-preview {
 margin-inline: clamp(0px, 1.8vw, 20px);
 border-color: #6875bd;
 background: linear-gradient(145deg, #343b58, #1d2231 70%);
-box-shadow: 0 25px 70px #090d228f, 0 0 55px #5865f22c;
+box-shadow: 0 16px 40px #090d2250;
 }
 .rank-preview-card { background: #272e41; }
 @media (max-width: 720px) {
@@ -658,8 +641,6 @@ isolation: isolate;
 flex: 1;
 display: grid;
 align-items: center;
---orbit: #8f9bff;
---flare: #5666f2;
 }
 .page-home .landing-stage .landing {
 width: 100%;
@@ -673,15 +654,8 @@ text-align: start;
 padding-inline: clamp(24px,5vw,72px);
 }
 .landing-atmosphere {
---orbit-center: calc(50% + min(23vw, 290px));
-background:
-radial-gradient(ellipse 490px 390px at var(--orbit-center) 50%, color-mix(in srgb, var(--flare) 32%, transparent), transparent),
-radial-gradient(ellipse 490px 365px at calc(50% - min(22vw, 280px)) 39%, color-mix(in srgb, var(--orbit) 14%, transparent), transparent);
+background: radial-gradient(ellipse 500px 380px at calc(50% + min(23vw, 290px)) 50%, #5865f22b, transparent);
 }
-.landing-atmosphere::before {
-mask-image: radial-gradient(ellipse 620px 430px at var(--orbit-center) 50%, #000 3%, transparent);
-}
-.landing-atmosphere i { left: var(--orbit-center); }
 .page-home .landing .hero-name { padding: 0; }
 .rank-preview progress {
 appearance: none;
@@ -710,16 +684,14 @@ min-height: 0;
 .page-home .landing-stage .landing {
 grid-template-columns: minmax(0,1fr);
 max-width: 540px;
-padding: 25px clamp(14px, 4vw, 24px) 30px;
-gap: 18px;
+padding: 32px clamp(16px, 4vw, 24px) 32px;
+gap: 20px;
 }
-.landing-atmosphere { --orbit-center: 50%; }
-.landing-atmosphere i { top: 69%; width: 87%; }
-.landing-atmosphere i:nth-child(2) { width: 79%; }
-.landing-atmosphere i:nth-child(3) { width: 65%; }
+.landing-stage { align-items: start; padding-top: clamp(0px, 5svh - 24px, 32px); }
+.landing-atmosphere { background: radial-gradient(ellipse 90% 36% at 50% 70%, #5865f224, transparent); }
 .page-home .landing .hero-name { margin-bottom: 10px; font-size: clamp(52px, 14vw, 84px); }
 .page-home .landing .subtitle { margin-bottom: 16px; max-width: 38ch; }
-.page-home .landing-context { margin-bottom: 9px; }
+.page-home .landing-context { margin-bottom: 8px; }
 .page-home .landing .cta {
 display: grid;
 grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -738,7 +710,7 @@ text-align: center;
 white-space: normal;
 }
 .rank-preview { padding: 12px; }
-.rank-preview-head { margin-bottom: 9px; }
+.rank-preview-head { margin-bottom: 8px; }
 .rank-preview-card { padding: 12px; }
 .rank-preview-name { margin: 0 0 8px; font-size: 21px; }
 .rank-preview-metrics { gap: 5px; }
@@ -846,8 +818,7 @@ border-radius: 3px;
 @media (max-width: 720px) {
 .public-menu-panel .public-links { justify-content: stretch; }
 }
-.public-links a[aria-current=page],
-.public-topbar .language-control button[aria-pressed=true] {
+.public-links a[aria-current=page] {
 color: #bec9ff;
 font-weight: 750;
 }
@@ -857,7 +828,6 @@ color: #f3f5ff;
 background-color: #293962;
 box-shadow: inset 0 0 0 1px #8e9df34d;
 }
-.public-topbar .language-control button[aria-pressed=true] span { text-decoration: none; }
 .roadmap-nav a:hover, .docs-menu:hover, .public-links a:hover,
 .public-topbar .public-menu-toggle:hover, .public-topbar .language-control button:hover {
 background-color: #314166;
@@ -971,7 +941,7 @@ to { color: #bec9ff; transform: translateY(0) scale(1); }
 <header class="public-topbar"><a class="public-brand" href="./index.html" aria-label="Elancag — home"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%235865f2%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Segoe UI,Arial,sans-serif%22 font-size=%2248%22 font-weight=%22700%22 fill=%22%23fff%22%3Ee%3C/text%3E%3C/svg%3E" alt="">Elancag</a><button type="button" class="public-menu-toggle" aria-expanded="false" aria-controls="public-menu-panel" aria-label="Site menu"><span aria-hidden="true"></span></button><div class="public-menu-panel" id="public-menu-panel"><nav class="public-links" aria-label="Site pages"><a href="./index.html" aria-current="page">Home</a><a href="./docs.html">Documentation</a><a href="./roadmap.html">Roadmap</a><a href="./news.html">News</a></nav></div><div class="language-control" data-language-control></div><a class="public-invite" data-discord-invite href="https://discord.com/oauth2/authorize?client_id=717768426377969806&amp;permissions=8&amp;scope=bot%20applications.commands" aria-label="Add bot"><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg></a></header>
 
 <main class="landing-stage">
-  <div class="landing-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="landing-atmosphere" aria-hidden="true"></div>
   <div class="wrap landing">
   <div class="landing-copy">
     <p class="landing-context">Discord bot</p>
@@ -983,10 +953,10 @@ to { color: #bec9ff; transform: translateY(0) scale(1); }
     </div>
   </div>
 
-  <div class="rank-preview" aria-label="Sample Elancag profile">
+  <div class="rank-preview" role="group" aria-label="Sample Elancag profile">
     <div class="rank-preview-head"><span class="rank-preview-avatar" aria-hidden="true">e</span><strong>Elancag</strong><span>Example reply</span></div>
     <div class="rank-preview-card">
-      <strong class="rank-preview-name">Мария</strong>
+      <strong class="rank-preview-name">Maria</strong>
       <div class="rank-preview-metrics">
         <div><strong>3</strong><span>Level</span></div>
         <div><strong>№ 2</strong><span>On the server</span></div>
