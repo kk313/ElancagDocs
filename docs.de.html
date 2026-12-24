@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<script data-public-design>
+try {
+  document.documentElement.dataset.siteDesign =
+    'classic';
+} catch {}
+</script>
+<!-- public-language:start -->
+<style data-language-style>
+.language-control {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  width: max-content;
+  gap: 2px;
+}
+.language-control:empty { display: none; }
+.language-control button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 3px 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #b7c3d7;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.language-control button:hover { background: #ffffff10; color: #fff; }
+.language-control button[aria-pressed=true] {
+  color: #f3f5ff;
+  background: #314166;
+  font-weight: 700;
+}
+.language-control button:focus-visible { outline: 2px solid #c5d0ff; outline-offset: 2px; }
+.language-control svg { flex: none; width: 15px; height: auto; border-radius: 1px; }
+
+/* Shared controls for standalone pages, login and dashboard. */
+:root {
+  --ui-track: #151c29;
+  --ui-thumb: #6478ac;
+  --ui-hover: #91a7ea;
+  --ui-press: #b7c5ff;
+}
+:where(button, input, textarea, summary, a) {
+  -webkit-tap-highlight-color: #8395ff30;
+}
+:where(button) { appearance: none; }
+:where(button:enabled, summary) { cursor: pointer; }
+:where(button, a, summary, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ui-press);
+  outline-offset: 2px;
+}
+:where(input, textarea) { caret-color: var(--ui-press); accent-color: #798cff; }
+@media (forced-colors: none) {
+  ::selection { background: #394f98; color: white; }
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar { width: 12px; height: 12px; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--ui-track); }
+    ::-webkit-scrollbar-button { display: none; }
+    ::-webkit-scrollbar-thumb {
+      min-width: 32px;
+      min-height: 32px;
+      border: 3px solid transparent;
+      border-radius: 999px;
+      background: var(--ui-thumb) padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover { background-color: var(--ui-hover); border-width: 2px; }
+    ::-webkit-scrollbar-thumb:active { background-color: var(--ui-press); }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-color: var(--ui-thumb) var(--ui-track); scrollbar-width: thin; }
+  }
+}
+.language-control button:active { background: #425890; color: white; }
+
+.language-control .language-list:not([hidden]) {
+  display:grid; position:fixed; z-index:10000; gap:2px; padding:5px;
+  background:#1e2432; border:1px solid #485675; border-radius:12px;
+  box-shadow:0 12px 30px #04091460;
+}
+.language-control .language-list[hidden] { display:none }
+.language-control button[data-language-toggle] { gap:9px; padding-inline:9px; }
+.language-control button[aria-expanded=true] { background:#344568; color:white }
+.language-control button svg { width:21px; height:14px; border-radius:2px; }
+.language-control button svg.language-symbol { width:19px; height:19px }
+.language-control .language-list button { width:44px; height:42px; padding:0; }
+</style>
+<script data-site-language>
+(() => {
+  const key = 'elancag:ui-language';
+  const valid = value => ['ru','en','de','uk'].includes(value);
+  let choice;
+  const saved = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const remember = value => {
+    choice = value;
+    try { localStorage.setItem(key,value); } catch {}
+  };
+  const start = (fallback = 'ru') => {
+    const url = new URL(location.href);
+    const requested = url.searchParams.get('lang');
+    const stored = saved();
+    if (valid(requested)) remember(requested);
+    else choice = valid(stored) ? stored : fallback;
+    return choice;
+  };
+  const link = (href,value = choice) => {
+    const url = new URL(href,location.href);
+    url.searchParams.set('lang',value);
+    return url.href;
+  };
+  const clean = () => {
+    const url = new URL(location.href);
+    const requested = url.searchParams.get('lang');
+    if (requested === null || (valid(requested) && saved() !== requested)) return;
+    url.searchParams.delete('lang');
+    history.replaceState(history.state,'',url);
+  };
+  const flag = {
+    de:'<path fill="#161619" d="M0 0h18v12H0z"/><path fill="#e33338" d="M0 4h18v8H0z"/><path fill="#ffce34" d="M0 8h18v4H0z"/>',
+    uk:'<path fill="#2470ca" d="M0 0h18v12H0z"/><path fill="#ffda38" d="M0 6h18v6H0z"/>',
+    ru:'<path fill="#fff" d="M0 0h18v12H0z"/><path fill="#2450a4" d="M0 4h18v8H0z"/><path fill="#c93545" d="M0 8h18v4H0z"/>',
+    en:'<path fill="#21386c" d="M0 0h18v12H0z"/><path stroke="#fff" stroke-width="2.4" d="m0 0 18 12M18 0 0 12"/><path stroke="#d55062" d="m0 0 18 12M18 0 0 12"/><path stroke="#fff" stroke-width="4" d="M9 0v12M0 6h18"/><path stroke="#d55062" stroke-width="2" d="M9 0v12M0 6h18"/>',
+  };
+  const names = {ru:'Русский',en:'English',de:'Deutsch',uk:'Українська'};
+  const labels = {ru:'Язык интерфейса',en:'Interface language',de:'Sprache',uk:'Мова інтерфейсу'};
+  const image = code => `<svg viewBox="0 0 18 12" aria-hidden="true">${flag[code]}</svg>`;
+  const icon = '<svg class="language-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 3v2M12 5Q10 14 3 17M5 9q2 4 6 6M13 21l4-11 4 11M15 17h4"/></svg>';
+  const buttons = Object.entries(names).map(([code,name]) =>
+    `<button type="button" lang="${code}" data-language-choice="${code}" title="${name}" aria-label="${name}">${image(code)}</button>`).join('');
+  function mount(element,onChange) {
+    element.innerHTML = `<button type="button" data-language-toggle aria-expanded="false"></button><div class="language-list" role="group" hidden>${buttons}</div>`;
+    const [toggle,list] = element.children;
+    function close() {
+      list.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+    }
+    function position() {
+      if (list.hidden) return;
+      const rect = toggle.getBoundingClientRect();
+      list.style.left = Math.max(6,Math.min(innerWidth-list.offsetWidth-6,rect.left+(rect.width-list.offsetWidth)/2))+'px';
+      list.style.top = (rect.bottom+list.offsetHeight+12 > innerHeight ? rect.top-list.offsetHeight-6 : rect.bottom+6)+'px';
+    }
+    toggle.onclick = () => {
+      if (!list.hidden) return close();
+      list.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      position();
+      list.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    };
+    list.onclick = event => {
+      const value = event.target.closest('button')?.dataset.languageChoice;
+      if (!valid(value)) return;
+      close();
+      toggle.focus({preventScroll:true});
+      if (value !== choice) onChange(value,event);
+    };
+    element.addEventListener('keydown',event => {
+      if (list.hidden) return;
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        close();
+        toggle.focus();
+      } else if (['ArrowDown','ArrowUp'].includes(event.key)) {
+        event.preventDefault();
+        const items = [...list.children];
+        items[(items.indexOf(document.activeElement)+(event.key==='ArrowDown'?1:-1)+items.length)%items.length].focus();
+      }
+    });
+    for (const type of ['pointerdown','focusin']) document.addEventListener(type,event=>{
+      if (!element.contains(event.target)) close();
+    });
+    window.addEventListener('resize',position);
+    document.addEventListener('scroll',position,true);
+  }
+  function controls(onChange,scope=document) {
+    for (const element of scope.querySelectorAll('[data-language-control]')) {
+      if (!element.children.length) mount(element,onChange);
+      const [toggle,list] = element.children;
+      toggle.innerHTML = icon+image(choice);
+      toggle.title = labels[choice];
+      toggle.setAttribute('aria-label',labels[choice]+', '+names[choice]);
+      list.setAttribute('aria-label',labels[choice]);
+      for (const button of list.children) button.setAttribute('aria-pressed',String(button.dataset.languageChoice===choice));
+    }
+  }
+  window.elancagLanguage = {start,remember,link,clean,controls};
+})();
+(() => {
+  const language = window.elancagLanguage;
+  const preferred = language.start(document.documentElement.lang);
+  const focusKey = 'elancag:focus-language';
+  function navigate(value) {
+    const url = new URL(location.href);
+    const file = url.pathname.endsWith('/') ? 'index.html' : url.pathname.split('/').pop();
+    const stem = file.replace(/(?:\.(?:en|de|uk))?\.html$/,'');
+    const target = new URL('./'+stem+(value==='ru'?'':'.'+value)+'.html',url);
+    target.search = url.search;
+    target.hash = url.hash;
+    location.replace(language.link(target.href,value));
+  }
+  if (preferred !== document.documentElement.lang) {
+    navigate(preferred);
+    return;
+  }
+  language.clean();
+  document.addEventListener('DOMContentLoaded',()=>{
+    language.controls(value=>{
+      try { sessionStorage.setItem(focusKey,value); } catch {}
+      language.remember(value);
+      navigate(value);
+    });
+    try {
+      if (sessionStorage.getItem(focusKey) === preferred) {
+        sessionStorage.removeItem(focusKey);
+        window.addEventListener('load',()=>{
+          requestAnimationFrame(()=>{
+            const active = document.querySelector('[data-language-toggle]');
+            active?.classList.add('language-arrived');
+            active?.focus({preventScroll:true});
+          });
+        },{once:true});
+      }
+    } catch {}
+    for (const anchor of document.querySelectorAll('a[href]')) {
+      const target = new URL(anchor.href);
+      if (target.hostname === 'panel.elancag.ru') {
+        anchor.href = language.link(target.href);
+      } else if (target.origin === location.origin && anchor.getAttribute('href').startsWith('./') &&
+          /\/(?:index|docs|roadmap|news)(?:\.(?:en|de|uk))?\.html$/.test(target.pathname)) {
+        target.pathname = target.pathname.replace(/(?:\.(?:en|de|uk))?\.html$/,preferred === 'ru' ? '.html' : '.'+preferred+'.html');
+        anchor.href = language.link(target.href);
+      }
+    }
+  });
+})();
+</script>
+<!-- public-language:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elancag – Benutzerhandbuch</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Onest:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg:        #0e1015;
+    --surface:   #161b24;
+    --surface2:  #1e2533;
+    --border:    #2a3347;
+    --blurple:   #5865F2;
+    --blurple2:  #4752c4;
+    --green:     #57F287;
+    --yellow:    #FEE75C;
+    --red:       #ED4245;
+    --orange:    #FAA61A;
+    --text:      #e3e8f0;
+    --muted:     #aab5cb;
+    --mono:      'JetBrains Mono', monospace;
+    --sans:      'Onest', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ─── Layout ─────────────────────────────────────────── */
+  .shell {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ─── Sidebar ─────────────────────────────────────────── */
+  .sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 28px 0 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav-group {
+    padding: 0 12px 4px;
+  }
+
+  .nav-group-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #d3dbef;
+    padding: 16px 8px 8px;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all .15s;
+    cursor: pointer;
+  }
+
+  .nav-link:hover { background: var(--surface2); color: var(--text); }
+  .nav-link.active { background: var(--blurple); color: #fff; }
+
+  .nav-link svg { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ─── Main ─────────────────────────────────────────────── */
+  .main {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #111827 0%, #0e1015 50%, #0a0d14 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(88,101,242,.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(88,101,242,.15);
+    border: 1px solid rgba(88,101,242,.3);
+    color: #a5acf8;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-family: var(--mono);
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    margin-bottom: 14px;
+    max-width: 540px;
+  }
+
+  .hero h1 span { color: var(--blurple); }
+
+  .hero p {
+    color: var(--muted);
+    max-width: 480px;
+    font-size: 15.5px;
+  }
+
+  .content {
+    padding: 48px 64px;
+    max-width: 820px;
+  }
+
+  /* ─── Sections ─────────────────────────────────────────── */
+  section {
+    margin-bottom: 56px;
+    scroll-margin-top: 24px;
+  }
+
+  section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section h2 .section-emoji {
+    font-size: 20px;
+  }
+
+  section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 28px 0 12px;
+    color: var(--text);
+  }
+
+  p { color: #b0b8cc; margin-bottom: 12px; }
+
+  /* ─── Command cards ─────────────────────────────────────── */
+  .cmd-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+
+  .cmd-card:hover { border-color: #3a4460; }
+
+  .cmd-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 15px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .cmd-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    background: var(--surface2);
+  }
+
+  .cmd-meta { flex: 1; }
+
+  .cmd-name {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 600;
+    color: #a5acf8;
+    margin-bottom: 3px;
+  }
+
+  .cmd-desc { color: var(--muted); font-size: 13.5px; }
+
+  .cmd-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--mono);
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: .03em;
+  }
+
+  .badge-perm  { background: rgba(237,66,69,.15);  color: #f28083; border: 1px solid rgba(237,66,69,.25); }
+  .badge-cd    { background: rgba(254,231,92,.1);   color: #d4c34a; border: 1px solid rgba(254,231,92,.2); }
+  .badge-admin { background: rgba(88,101,242,.15);  color: #a5acf8; border: 1px solid rgba(88,101,242,.25); }
+  .badge-ephem { background: rgba(87,242,135,.1);   color: #57c87a; border: 1px solid rgba(87,242,135,.2); }
+
+  .cmd-toggle {
+    color: #b6c1ff;
+    font: 600 12px/1.4 'Segoe UI', sans-serif;
+    padding: 3px 6px;
+    background: #8395ff17;
+    border-radius: 5px;
+  }
+
+  .cmd-header[aria-expanded=true] .cmd-toggle > :first-child,
+  .cmd-header:not([aria-expanded=true]) .cmd-toggle > :last-child { display: none; }
+  .cmd-header[aria-expanded=true] .cmd-toggle { color: #eef2ff; background: #293962; }
+
+  .cmd-body {
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    padding: 0 15px;
+    border-top: 0 solid var(--border);
+  }
+
+  .cmd-card.open .cmd-body {
+    height: auto;
+    visibility: visible;
+    padding-block: 12px 14px;
+    border-top-width: 1px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      .cmd-body {
+        interpolate-size: allow-keywords;
+        transition: height 180ms ease, padding-block 180ms ease, visibility 0s linear 180ms;
+      }
+      .cmd-card.open .cmd-body { transition-delay: 0s; }
+    }
+  }
+
+  /* ─── Usage blocks ──────────────────────────────────────── */
+  .usage-block {
+    margin-top: 16px;
+  }
+
+  .usage-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .usage-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .usage-type {
+    font-size: 10px;
+    font-weight: 700;
+    font-family: var(--mono);
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .type-slash { background: rgba(88,101,242,.2); color: #a5acf8; }
+  .type-prefix { background: rgba(87,242,135,.15); color: #57c87a; }
+
+  .usage-cmd {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 6px;
+    color: var(--text);
+    flex: 1;
+  }
+
+  /* ─── Example block ─────────────────────────────────────── */
+  .example {
+    margin-top: 14px;
+    background: #0b0f18;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .example-header {
+    background: var(--surface2);
+    padding: 7px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .example-header .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--blurple);
+  }
+
+  .example-body {
+    padding: 14px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .ex-msg { color: var(--muted); }
+  .ex-msg .user { color: #c9a9f5; }
+  .ex-msg .cmd  { color: #a5acf8; }
+
+  .ex-reply {
+    margin-top: 6px;
+    border-left: 3px solid var(--blurple);
+    padding-left: 10px;
+  }
+
+  .ex-reply.green  { border-color: var(--green); }
+  .ex-reply.yellow { border-color: var(--yellow); }
+  .ex-reply.red    { border-color: var(--red); }
+
+  .ex-embed-title {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .ex-embed-body {
+    color: #8894aa;
+    font-size: 12px;
+    font-family: var(--sans);
+    line-height: 1.6;
+    margin-top: 2px;
+  }
+
+  /* ─── Note box ──────────────────────────────────────────── */
+  .note {
+    display: flex;
+    gap: 10px;
+    background: rgba(254,231,92,.07);
+    border: 1px solid rgba(254,231,92,.2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 14px;
+    font-size: 13.5px;
+    color: #ccc07a;
+  }
+
+  .note-icon { font-size: 16px; flex-shrink: 0; }
+
+  .note.info {
+    background: rgba(88,101,242,.07);
+    border-color: rgba(88,101,242,.2);
+    color: #a0a8e8;
+  }
+
+  .note.tip {
+    background: rgba(87,242,135,.07);
+    border-color: rgba(87,242,135,.2);
+    color: #74d49a;
+  }
+
+  /* ─── Table ─────────────────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 12px 0;
+  }
+
+  th {
+    text-align: left;
+    padding: 8px 12px;
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #1d2535;
+    color: #b0b8cc;
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  td code, th code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--surface2);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #a5acf8;
+  }
+
+  /* ─── Inline code ───────────────────────────────────────── */
+  code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #a5acf8;
+  }
+
+  /* ─── Regions grid ──────────────────────────────────────── */
+  .regions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .region-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #8894aa;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .region-item span { font-size: 15px; }
+
+  /* ─── Access diagram ─────────────────────────────────────── */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 12px;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    position: relative;
+  }
+
+  .flow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 38px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .flow-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .flow-num.active {
+    background: rgba(88,101,242,.2);
+    border-color: var(--blurple);
+    color: #a5acf8;
+  }
+
+  .flow-text { padding-top: 5px; color: #b0b8cc; font-size: 14px; }
+  .flow-text strong { color: var(--text); }
+
+  /* ─── Scrollbar ─────────────────────────────────────────── */
+
+  /* ─── Responsive ─────────────────────────────────────────── */
+  @media (max-width: 700px) {
+    .sidebar { display: none; }
+    .hero, .content { padding: 28px 20px; }
+    .hero h1 { font-size: 26px; }
+    .content { max-width: 100%; }
+  }
+</style>
+<!-- public-assets:start -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%235865f2%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Segoe UI,Arial,sans-serif%22 font-size=%2248%22 font-weight=%22700%22 fill=%22%23fff%22%3Ee%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<style data-public-style>
+/* Shared navigation works with static hosting and a repository subdirectory. */
+.public-topbar{position:sticky;top:0;z-index:50;min-height:68px;display:flex;align-items:center;gap:24px;padding:12px 32px;background:#0e141df5;border-bottom:1px solid #293348;color:#dfe6ef;font-family:'Segoe UI',system-ui,sans-serif;backdrop-filter:blur(14px)}
+.public-brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-size:16px;font-weight:700;letter-spacing:-.5px;margin-right:auto}
+.public-brand img{width:30px;height:30px;border-radius:9px}
+.public-links{display:flex;align-items:center;gap:18px;white-space:nowrap}
+.public-links a{font-size:12px;text-decoration:none;color:#9aa8b9}.public-links a:hover,.public-links a[aria-current=page]{color:#fff}
+.public-home{border:1px solid #3a485e;border-radius:7px;padding:7px 11px}
+.public-topbar :focus-visible{outline:2px solid #8ea1ff;outline-offset:3px}
+.page-home .wrap{min-height:calc(100dvh - 68px)}
+.page-docs .sidebar{top:68px;height:calc(100dvh - 68px)}
+.page-roadmap .wrap{padding-top:52px}
+.page-docs section,.page-docs .cmd-card{scroll-margin-top:92px}
+.public-brief{font-size:12px;color:var(--muted);line-height:1.9;max-width:760px;margin:0 auto 28px;text-align:center}
+.page-docs .cmd-header{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left}
+.page-docs .cmd-header:hover{background:#8196c00d}
+.page-docs :is(.cmd-name,.cmd-desc){display:block}
+.page-docs .command-group-title{margin:28px 0 12px}
+:is(.page-docs .cmd-header):focus-visible{outline:2px solid #5865f2;outline-offset:-2px}
+.page-docs .example+p{margin-top:14px}
+.page-roadmap .col-dot{border:1px solid currentColor;outline:1px solid currentColor;outline-offset:3px}
+.page-roadmap .col--now .col-dot{color:#50824d}
+.page-roadmap .col--plan .col-dot{color:#49769d}
+.page-roadmap .col--far .col-dot{color:#728268}
+.page-docs .table-scroll{overflow-x:auto;max-width:100%}
+@media(max-width:900px){.public-topbar{padding:12px 18px;gap:14px}.public-links{gap:12px}}
+@media(max-width:680px){.public-topbar{flex-wrap:wrap;gap:12px;min-height:100px;padding:12px 16px}.public-brand{font-size:14px}.public-links{order:3;width:100%;justify-content:space-between;gap:8px}.public-links a{font-size:11px}.page-docs .sidebar{top:100px;height:calc(100dvh - 100px)}.page-docs section,.page-docs .cmd-card{scroll-margin-top:124px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.tag,.cta,.features,.subtitle,.letter{opacity:1!important;transform:none!important}#cvs{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-name,.hero h1,.hero-tag,.hero-sub,.board{opacity:1!important;transform:none!important}}
+/* Keep flex content shrinkable beside the documentation navigation. */
+.page-docs .main{min-width:0}
+.public-invite{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:8px;background:#444fd2;color:#fff;font-weight:650;font-size:12px;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.public-invite:hover{background:#3944bd}
+@media(max-width:960px){
+.public-topbar{flex-wrap:wrap;gap:8px 12px;min-height:112px;padding:12px 16px}
+.public-links{order:3;width:100%;justify-content:space-between}
+.page-docs .sidebar{top:112px;height:calc(100dvh - 112px)}
+.page-docs section,.page-docs .cmd-card{scroll-margin-top:136px}
+}
+@media(max-width:440px){
+.public-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:152px}
+.public-invite{grid-column:2;grid-row:1}
+.public-links{grid-column:1/-1}
+.page-docs section,.page-docs .cmd-card{scroll-margin-top:176px}
+}
+.page-home .landing-copy { min-width: 0; }
+.page-home .landing-context {
+margin-bottom: 12px;
+color: #aebde4;
+font: 600 14px/1.4 'Segoe UI', system-ui, sans-serif;
+}
+.page-home .landing .hero-name {
+margin: 0 0 20px;
+color: #edf1fa;
+font: 760 clamp(52px, 9vw, 104px)/1 'Segoe UI', system-ui, sans-serif;
+letter-spacing: -.065em;
+text-align: left;
+opacity: 1;
+animation: none;
+}
+.page-home .landing .subtitle {
+margin: 0 0 24px;
+text-align: left;
+font: 400 clamp(16px, 2.4vw, 21px)/1.55 'Segoe UI', system-ui, sans-serif;
+opacity: 1;
+animation: none;
+}
+.page-home .landing .cta {
+flex-flow: row wrap;
+justify-content: flex-start;
+margin: 0;
+opacity: 1;
+animation: none;
+}
+.rank-preview {
+padding: 16px;
+border: 1px solid #394354;
+border-radius: 16px;
+background: #20242e;
+color: #edf1fa;
+font: 400 14px/1.4 'Segoe UI', system-ui, sans-serif;
+}
+.rank-preview-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.rank-preview-head > span:last-child { color: #bac4d6; font-size: 12px; }
+.rank-preview-avatar {
+display: grid;
+place-items: center;
+width: 32px;
+height: 32px;
+border-radius: 9px;
+background: #5865f2;
+color: white;
+font-size: 21px;
+font-weight: 700;
+}
+.rank-preview-card {
+border-left: 3px solid #8089ff;
+border-radius: 6px 12px 12px 6px;
+padding: 16px;
+background: #2a303d;
+}
+.rank-preview-name { display: block; margin: 8px 0 12px; font-size: 25px; }
+.rank-preview-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rank-preview-metrics div { padding: 8px; background: #20242e; border-radius: 6px; }
+.rank-preview-metrics strong { display: block; font-size: clamp(14px, 2vw, 21px); }
+.rank-preview-metrics span, .rank-preview-progress { color: #bac4d6; font-size: 11px; }
+.rank-preview-progress { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-top: 16px; }
+.rank-preview progress { display: block; width: 100%; height: 8px; margin-top: 8px; accent-color: #8089ff; }
+:is(.landing .btn, .docs-menu, .roadmap-nav a):focus-visible {
+outline: 2px solid #8492ff;
+outline-offset: 4px;
+}
+.docs-menu { display: none; }
+.roadmap-nav {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+max-width: 1200px;
+margin: 0 auto 16px;
+padding-inline: 24px;
+}
+.roadmap-nav a, .docs-menu {
+padding: 9px 12px;
+color: inherit;
+font: 600 13px/1.4 'Segoe UI', system-ui, sans-serif;
+border: 1px solid var(--border, #394354);
+border-radius: 8px;
+background: var(--surface, transparent);
+text-decoration: none;
+cursor: pointer;
+}
+.page-roadmap .col { scroll-margin-top: 180px; }
+.page-roadmap .col:target { outline: 2px solid var(--blurple); outline-offset: 3px; }
+.page-roadmap :is(.hero h1, .hero-sub, .board) {
+font-family: 'Segoe UI', system-ui, sans-serif;
+animation: none;
+opacity: 1;
+}
+.page-roadmap .card-desc { font: 400 14px/1.55 'Segoe UI', system-ui, sans-serif; }
+.page-roadmap .col { border-color: var(--rim); overflow: clip; }
+.page-roadmap .col-body { gap: 0; padding: 0 20px; }
+.page-roadmap .card { padding: 20px 0; border: 0; background: transparent; border-radius: 0; }
+.page-roadmap .card + .card { border-top: 1px solid var(--rim); }
+.page-roadmap .card-desc { color: #b7c3d7; }
+.page-roadmap .tag-pill { background: none; padding: 0; border: 0; color: #aebafa; font-size: 12px; }
+.page-roadmap .card-tags { gap: 12px; }
+.page-roadmap .col-title { text-transform: none; letter-spacing: normal; font-size: 15px; }
+.page-roadmap .col-dot { box-shadow: none; }
+.rank-preview-metrics { font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+}
+@media (max-width: 768px) {
+.page-docs .shell { display: block; }
+.docs-menu { display: inline-flex; margin: 12px 16px; }
+.page-docs #docs-navigation { display: none; }
+.page-docs #docs-navigation.is-open {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(min(138px, 100%), 1fr));
+position: static;
+width: auto;
+height: auto;
+margin: 0 16px 12px;
+padding: 8px;
+border: 1px solid var(--border);
+border-radius: 10px;
+}
+.page-docs #docs-navigation .nav-link { white-space: normal; }
+}
+/* The landing composition keeps the decorative light behind interactive content. */
+.landing-atmosphere {
+position: absolute;
+inset: 0;
+z-index: -1;
+overflow: hidden;
+pointer-events: none;
+}
+.page-home .landing .hero-name {
+font-size: clamp(64px, 10.6vw, 126px);
+letter-spacing: -.073em;
+color: #f1f3ff;
+text-shadow: none;
+}
+.page-home .landing .subtitle { color: #bbc6e2; max-width: 32ch; }
+.page-home .landing-context {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+margin-bottom: 16px;
+padding: 6px 11px;
+border: 1px solid #8798f34a;
+border-radius: 999px;
+}
+.landing-context::before {
+content: "";
+width: 7px;
+height: 7px;
+border-radius: 50%;
+background: #9aa7ff;
+}
+.rank-preview {
+margin-inline: clamp(0px, 1.8vw, 20px);
+border-color: #6875bd;
+background: linear-gradient(145deg, #343b58, #1d2231 70%);
+box-shadow: 0 16px 40px #090d2250;
+}
+.rank-preview-card { background: #272e41; }
+@media (max-width: 720px) {
+.page-home .landing .hero-name { font-size: clamp(58px, 14vw, 88px); }
+.rank-preview { margin-inline: 0; }
+}
+/* Keep the background full bleed and size the hero below the actual header. */
+.page-home {
+display: flex;
+flex-direction: column;
+min-height: 100dvh;
+}
+.page-home .public-topbar { flex-shrink: 0; }
+.landing-stage {
+position: relative;
+isolation: isolate;
+flex: 1;
+display: grid;
+align-items: center;
+}
+.page-home .landing-stage .landing {
+width: 100%;
+max-width: 1190px;
+min-height: 0;
+margin-inline: auto;
+display: grid;
+grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
+gap: clamp(32px,6vw,92px);
+text-align: start;
+padding-inline: clamp(24px,5vw,72px);
+}
+.landing-atmosphere {
+background: radial-gradient(ellipse 500px 380px at calc(50% + min(23vw, 290px)) 50%, #5865f22b, transparent);
+}
+.page-home .landing .hero-name { padding: 0; }
+.rank-preview progress {
+appearance: none;
+overflow: hidden;
+border: 0;
+border-radius: 99px;
+background: #3c4561;
+}
+.rank-preview progress::-webkit-progress-bar { background: #3c4561; }
+.rank-preview progress::-webkit-progress-value { background: #a7adff; border-radius: 99px; }
+.rank-preview progress::-moz-progress-bar { background: #a7adff; border-radius: 99px; }
+@media (max-width: 720px) {
+.public-topbar {
+display: grid;
+grid-template-columns: minmax(0, 1fr) auto auto;
+gap: 4px 8px;
+padding: 8px 12px 4px;
+min-height: 0;
+}
+.public-brand { grid-area: 1 / 1; gap: 6px; }
+.public-brand img { width: 26px; height: 26px; }
+.public-invite { grid-area: 1 / 3; padding-inline: 8px; font-size: 11px; }
+.public-links { grid-area: 2 / 1 / 3 / -1; gap: 4px; }
+.public-links a { display: inline-flex; align-items: center; min-height: 40px; }
+.page-docs section, .page-docs .cmd-card, .page-roadmap .col { scroll-margin-top: 110px; }
+.page-home .landing-stage .landing {
+grid-template-columns: minmax(0,1fr);
+max-width: 540px;
+padding: 32px clamp(16px, 4vw, 24px) 32px;
+gap: 20px;
+}
+.landing-stage { align-items: start; padding-top: clamp(0px, 5svh - 24px, 32px); }
+.landing-atmosphere { background: radial-gradient(ellipse 90% 36% at 50% 70%, #5865f224, transparent); }
+.page-home .landing .hero-name { margin-bottom: 10px; font-size: clamp(52px, 14vw, 84px); }
+.page-home .landing .subtitle { margin-bottom: 16px; max-width: 38ch; }
+.page-home .landing-context { margin-bottom: 8px; }
+.page-home .landing .cta {
+display: grid;
+grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+align-items: stretch;
+gap: 8px;
+}
+.page-home .landing .btn {
+display: inline-flex;
+justify-content: center;
+align-items: center;
+width: 100%;
+min-height: 44px;
+padding: 8px 6px;
+font-size: clamp(11px, 3.15vw, 14px);
+text-align: center;
+white-space: normal;
+}
+.rank-preview { padding: 12px; }
+.rank-preview-head { margin-bottom: 8px; }
+.rank-preview-card { padding: 12px; }
+.rank-preview-name { margin: 0 0 8px; font-size: 21px; }
+.rank-preview-metrics { gap: 5px; }
+.rank-preview-metrics div { padding: 6px; }
+.rank-preview-progress { margin-top: 9px; }
+}
+@media (max-width: 360px) {
+.public-brand { font-size: 0; }
+}
+.public-menu-panel { display: contents; }
+.public-menu-toggle { display: none; }
+@media (max-width: 720px) {
+.public-topbar.has-mobile-menu {
+min-height: 64px;
+padding: 8px 12px;
+gap: 8px;
+}
+.has-mobile-menu .public-brand { font-size: 14px; }
+.has-mobile-menu .public-invite { grid-area: 1 / 2; padding-inline: 12px; }
+.public-topbar.has-mobile-menu .public-menu-toggle {
+grid-area: 1 / 3;
+display: grid;
+place-items: center;
+width: 44px;
+height: 44px;
+padding: 0;
+border: 1px solid #41516a;
+border-radius: 8px;
+background: #1c2738;
+color: #edf1fa;
+cursor: pointer;
+}
+.public-menu-toggle span {
+width: 17px;
+height: 12px;
+border-block: 2px solid currentColor;
+background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+.public-menu-toggle[aria-expanded=true] span {
+height: 17px;
+border: 0;
+background:
+linear-gradient(45deg, transparent 45%, currentColor 45% 55%, transparent 55%),
+linear-gradient(-45deg, transparent 45%, currentColor 45% 55%, transparent 55%);
+}
+.has-mobile-menu .public-menu-panel {
+display: none;
+position: absolute;
+inset: calc(100% + 6px) 12px auto;
+max-height: calc(100dvh - 84px);
+overflow: auto;
+padding: 10px;
+border: 1px solid #41516a;
+border-radius: 13px;
+background: #151e2b;
+box-shadow: 0 12px 32px #0005;
+}
+.public-menu-toggle[aria-expanded=true] + .public-menu-panel { display: block; }
+.public-menu-panel .public-links { display: grid; gap: 3px; }
+.public-menu-panel .public-links a {
+min-height: 44px;
+padding: 8px 12px;
+border: 0;
+border-radius: 7px;
+font-size: 14px;
+color: #dfe6ef;
+}
+}
+.public-topbar .public-invite {
+display: grid;
+place-items: center;
+flex: none;
+width: 44px;
+height: 44px;
+padding: 0;
+border-radius: 50%;
+}
+.public-invite svg { fill: currentColor; }
+.public-topbar .language-control { flex: none; }
+@media (max-width: 720px) {
+.public-topbar.has-mobile-menu { grid-template-columns: minmax(0,1fr) repeat(3,auto); }
+.public-topbar.has-mobile-menu .public-menu-toggle { grid-area: 1 / 2; }
+.has-mobile-menu .language-control { grid-area: 1 / 3; }
+.has-mobile-menu .public-invite { grid-area: 1 / 4; }
+.public-topbar .public-brand { white-space: nowrap; }
+}
+@media (max-width: 360px) {
+.public-topbar.has-mobile-menu { grid-template-columns: minmax(0,1fr) repeat(2,auto); column-gap: 8px; row-gap: 0; }
+.public-topbar.has-mobile-menu .public-menu-toggle { grid-area: 1 / 3; }
+.has-mobile-menu .language-control { grid-area: 2 / 2 / 3 / 4; justify-self: end; }
+.has-mobile-menu .public-invite { grid-area: 1 / 2; }
+}
+a:any-link, .page-home .release-notice-actions a { text-decoration: none; }
+a:focus-visible { outline: 2px solid #bac5ff; outline-offset: 3px; }
+.page-docs p a {
+color: #b6c1ff;
+font-weight: 650;
+background-color: #8395ff17;
+border-radius: 3px;
+}
+.page-docs p a:hover { color: #fff; background-color: #8395ff3d; }
+.page-docs .cmd-header:active { background-color: #8395ff1a; }
+.public-links a { padding: 6px 8px; margin-inline: -4px; border-radius: 6px; }
+.public-menu-panel .public-links a { box-sizing: border-box; margin-inline: 0; }
+@media (max-width: 720px) {
+.public-menu-panel .public-links { justify-content: stretch; }
+}
+.public-links a[aria-current=page] {
+color: #bec9ff;
+font-weight: 750;
+}
+.public-topbar .public-menu-toggle[aria-expanded=true],
+.docs-menu[aria-expanded=true] {
+color: #f3f5ff;
+background-color: #293962;
+box-shadow: inset 0 0 0 1px #8e9df34d;
+}
+.roadmap-nav a:hover, .docs-menu:hover, .public-links a:hover,
+.public-topbar .public-menu-toggle:hover, .public-topbar .language-control button:hover {
+background-color: #314166;
+color: #fff;
+}
+.public-topbar .public-invite:hover { background-color: #5865ed; }
+@media (prefers-reduced-motion: no-preference) {
+:is(.public-links a, .public-invite, .public-menu-toggle, .language-control button,
+.landing .btn, .roadmap-nav a, .docs-menu, .news-panel-link, .page-docs p a,
+.page-docs .cmd-header) {
+transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease,
+box-shadow 160ms ease, transform 160ms ease;
+}
+@media (hover: hover) {
+:is(.public-invite, .landing .btn, .roadmap-nav a, .docs-menu, .news-panel-link):hover {
+transform: translateY(-2px);
+}
+}
+:is(.public-links a, .public-invite, .public-menu-toggle, .language-control button,
+.landing .btn, .roadmap-nav a, .docs-menu, .news-panel-link):active {
+transform: translateY(1px) scale(.98);
+transition-duration: 0s;
+}
+.page-docs .cmd-header:active { transition-duration: 0s; }
+.public-menu-toggle span { transition: transform 160ms ease; }
+.public-menu-toggle[aria-expanded=true] span { transform: rotate(90deg); }
+.public-topbar .language-control .language-arrived {
+animation: public-language-arrived 270ms ease-out;
+}
+@media (max-width: 720px) {
+.public-menu-toggle[aria-expanded=true] + .public-menu-panel { animation: public-menu-enter 190ms ease-out; }
+}
+@media (max-width: 768px) {
+.page-docs #docs-navigation.is-open { animation: public-menu-enter 190ms ease-out; }
+}
+}
+@keyframes public-menu-enter {
+from { opacity: 0; transform: translateY(-5px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes public-language-arrived {
+from { color: #fff; transform: translateY(1px) scale(.98); }
+to { color: #bec9ff; transform: translateY(0) scale(1); }
+}
+</style>
+<script data-public-script>
+(() => {
+  document.documentElement.dataset.siteDesign='classic';
+  document.addEventListener('DOMContentLoaded',()=>{
+    const menuToggle = document.querySelector('.public-menu-toggle');
+    if (menuToggle) {
+      const header = menuToggle.closest('.public-topbar');
+      const mobile = matchMedia('(max-width: 720px)');
+      const setMenuOpen = open => menuToggle.setAttribute('aria-expanded', String(open));
+      header.classList.add('has-mobile-menu');
+      menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') === 'false'));
+      document.addEventListener('click', event => {
+        if (!header.contains(event.target)) setMenuOpen(false);
+      });
+      header.addEventListener('focusout', event => {
+        if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenuOpen(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+        setMenuOpen(false);
+        menuToggle.focus();
+      });
+      mobile.addEventListener('change', () => setMenuOpen(false));
+    }
+    const docsMenu = document.querySelector('.docs-menu');
+    if (docsMenu) {
+      const navigation = document.getElementById(docsMenu.getAttribute('aria-controls'));
+      const setOpen = open => {
+        navigation.classList.toggle('is-open', open);
+        docsMenu.setAttribute('aria-expanded', String(open));
+      };
+      docsMenu.addEventListener('click', () => setOpen(!navigation.classList.contains('is-open')));
+      navigation.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && navigation.classList.contains('is-open')) {
+          setOpen(false);
+          docsMenu.focus();
+        }
+      });
+      navigation.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || !navigation.classList.contains('is-open') ||
+            event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const section = document.getElementById(link.hash.slice(1));
+        setOpen(false);
+        const destination = section?.querySelector('.cmd-header') ?? section;
+        if (!destination) return;
+        if (!destination.matches('button')) destination.tabIndex = -1;
+        requestAnimationFrame(() => destination.focus({ preventScroll: true }));
+      });
+    }
+    document.querySelectorAll('.cmd-header').forEach((header,index)=>{
+      const card=header.closest('.cmd-card');
+      const body=card.querySelector('.cmd-body');
+      const open=card.classList.contains('open');
+      body.id=body.id||'command-details-'+index;
+      header.setAttribute('aria-controls',body.id);
+      header.setAttribute('aria-expanded',String(open));
+      body.inert=!open;
+    });
+  });
+})();
+</script>
+<!-- public-assets:end -->
+</head>
+<body class="page-docs">
+<header class="public-topbar"><a class="public-brand" href="./index.html" aria-label="Elancag – Startseite"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%235865f2%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Segoe UI,Arial,sans-serif%22 font-size=%2248%22 font-weight=%22700%22 fill=%22%23fff%22%3Ee%3C/text%3E%3C/svg%3E" alt="">Elancag</a><button type="button" class="public-menu-toggle" aria-expanded="false" aria-controls="public-menu-panel" aria-label="Seitenmenü"><span aria-hidden="true"></span></button><div class="public-menu-panel" id="public-menu-panel"><nav class="public-links" aria-label="Seiten"><a href="./index.html" class="public-home">Startseite</a><a href="./docs.html" aria-current="page">Dokumentation</a><a href="./roadmap.html">Entwicklungsplan</a><a href="./news.html">Neuigkeiten</a></nav></div><div class="language-control" data-language-control></div><a class="public-invite" data-discord-invite href="https://discord.com/oauth2/authorize?client_id=717768426377969806&amp;permissions=8&amp;scope=bot%20applications.commands" aria-label="Bot hinzufügen"><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg></a></header>
+
+<div class="shell">
+
+      <button type="button" class="docs-menu" aria-controls="docs-navigation" aria-expanded="false">Inhalt</button>
+  <!-- Sidebar -->
+  <nav class="sidebar" id="docs-navigation" aria-label="Inhalt der Dokumentation">
+    <div class="nav-group">
+      <div class="nav-group-label">Erste Schritte</div>
+      <a class="nav-link" href="#start"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z"/></svg> Schnellstart</a>
+      <a class="nav-link" href="#invoke"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 4l4 4-4 4m6 0h6"/></svg> Bot aufrufen</a>
+    </div>
+
+    <div class="nav-group"><div class="nav-group-label">Befehle</div><a class="nav-link" href="#cmd-ping">/ping</a>
+<a class="nav-link" href="#cmd-help">/help</a>
+<a class="nav-link" href="#cmd-rank">/rank</a>
+<a class="nav-link" href="#cmd-setregion">/setregion</a>
+<a class="nav-link" href="#cmd-setstatus">/setstatus</a>
+<a class="nav-link" href="#cmd-rolereact">/rolereact</a>
+<a class="nav-link" href="#cmd-settings">/settings</a>
+<a class="nav-link" href="#cmd-log">/log</a></div>
+    <div class="nav-group">
+      <div class="nav-group-label">Mehr</div>
+      <a class="nav-link" href="#systems"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12v4H2zM2 9h12v4H2z"/></svg> Systeme</a>
+      <a class="nav-link" href="#access"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 7h10v7H3zM5 7V5a3 3 0 016 0v2"/></svg> Rechte und Zugriff</a>
+      <a class="nav-link" href="#cooldown"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1a7 7 0 100 14A7 7 0 108 1M8 4v4l3 2"/></svg> Wartezeiten</a>
+      <a class="nav-link" href="#regions"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1a7 7 0 100 14A7 7 0 108 1M1 8h14M8 1Q2 8 8 15Q14 8 8 1"/></svg> Regionen</a>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <div class="main">
+
+    <div class="hero">
+      <div class="hero-tag">Handbuch · <span data-build-version>v3.3.0</span></div>
+      <h1>Elancag-Dokumentation</h1>
+      <p>Slash-Befehle, Sprachkanäle, Reaktionsrollen, Protokolle, Rangliste und Servereinstellungen in Discord.</p>
+    </div>
+
+    <div class="content">
+
+      <!-- ── БЫСТРЫЙ СТАРТ ─────────────────────────────────── -->
+      <section id="start">
+        <h2><span class="section-emoji">🚀</span> Schnellstart</h2>
+        <p>Wenn der Bot auf Ihrem Server ist, tippen Sie <code>/</code> in einen Textkanal. Discord zeigt die verfügbaren Befehle an.</p>
+        <h3>Webpanel</h3>
+        <p>Melden Sie sich mit Discord an, um eigene Server mit Elancag zu verwalten. Speichern Sie Befehle, Rangliste und Veranstaltungen mit der gemeinsamen Schaltfläche unten.</p>
+        <p><a href="https://panel.elancag.ru/">Webpanel öffnen</a>. Die frühere Adresse lautet <a href="https://panel.elancag.ru/classic"><code>/classic</code></a>.</p>
+        <div class="note info">
+          <div class="note-icon">💡</div>
+          <div>Wenn Befehle fehlen, starten Sie Discord neu oder aktualisieren Sie die App.</div>
+        </div>
+      </section>
+
+      <!-- ── КАК ВЫЗВАТЬ ────────────────────────────────────── -->
+      <section id="invoke">
+        <h2><span class="section-emoji">⌨️</span> Bot aufrufen</h2>
+        <p>Sie können Slash- oder Präfixbefehle verwenden.</p>
+
+        <h3>Slash-Befehle (empfohlen)</h3>
+        <p>Tippen Sie <code>/</code> im Chat und wählen Sie einen Befehl. Discord zeigt Parameter und Hinweise automatisch an.</p>
+
+        <h3>Präfixbefehle</h3>
+        <p>Geben Sie den Befehl standardmäßig mit dem Präfix <code>$$</code> direkt im Chat ein. Präfix und Löschfrist sind je Server einstellbar. Bei 0 bleiben Antworten erhalten. Die ursprüngliche Nachricht wird automatisch gelöscht.</p>
+
+        <div class="table-scroll"><table>
+          <thead>
+            <tr><th>Methode</th><th>Beispiel</th><th>Funktionen</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Slash</td>
+              <td><code>/ping</code></td>
+              <td>Hinweise und Autovervollständigung, empfohlen</td>
+            </tr>
+            <tr>
+              <td>Präfix</td>
+              <td><code>$$ping</code></td>
+              <td>Antworten werden standardmäßig nach 8 Sekunden gelöscht. Die Frist ist einstellbar.</td>
+            </tr>
+            <tr>
+              <td>Kurzform</td>
+              <td><code>$$sreg</code></td>
+              <td>Kurzform für <code>/setregion</code></td>
+            </tr>
+          </tbody>
+        </table></div>
+
+        <div class="note">
+          <div class="note-icon">⚠️</div>
+          <div>Einige Befehle mit Parametern (z. B. <code>/setstatus</code>) funktionieren <strong>nur als Slash-Befehle</strong> und haben keine Präfixvariante.</div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!--  КОМАНДЫ                                               -->
+      <!-- ══════════════════════════════════════════════════════ -->
+
+      <section>
+        <h2><span class="section-emoji">🛠️</span> Befehle</h2>
+
+        <h3 class="command-group-title">Keine besonderen Rechte</h3>
+        <!-- /ping -->
+        <div class="cmd-card open" id="cmd-ping">
+          <button type="button" class="cmd-header" onclick="toggle(this)">
+            <span class="cmd-icon" aria-hidden="true">🏓</span>
+            <span class="cmd-meta">
+              <span class="cmd-name">/ping</span>
+              <span class="cmd-desc">Latenz des Bots zu Discord prüfen</span>
+              <span class="cmd-badges">
+                <span class="badge badge-cd">Wartezeit: 5 s</span>
+                <span class="badge badge-ephem">Nur für Sie sichtbar</span>
+              </span>
+            </span>
+            <span class="cmd-toggle" aria-hidden="true"><span>Details</span><span>Einklappen</span></span>
+          </button>
+          <div class="cmd-body">
+            <p>Zeigt zwei Latenzwerte an: <strong>Antwortzeit</strong> misst die Zeit von der Anfrage bis zur Antwort und <strong>WebSocket</strong> die dauerhafte Discord-Verbindung. Die Farbe der Antwort zeigt die Latenz an.</p>
+
+            <div class="usage-block">
+              <div class="usage-label">Verwendung</div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">SLASH</span>
+                <div class="usage-cmd">/ping</div>
+              </div>
+              <div class="usage-row">
+                <span class="usage-type type-prefix">PRÄFIX</span>
+                <div class="usage-cmd">$$ping</div>
+              </div>
+            </div>
+
+            <div class="example">
+              <div class="example-header"><div class="dot"></div> Beispielantwort</div>
+              <div class="example-body">
+                <div class="ex-msg"><span class="user">@user</span> → <span class="cmd">/ping</span></div>
+                <div class="ex-reply green">
+                  <div class="ex-embed-title">🏓 Pong!</div>
+                  <div class="ex-embed-body">
+                    &gt; Antwortzeit: `42 ms`<br>
+                    &gt; WebSocket: `67 ms`
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="note tip">
+              <div class="note-icon">🟢</div>
+              <div>Grün unter 100 ms, Gelb bis 250 ms, Rot über 250 ms.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- /help -->
+        <div class="cmd-card" id="cmd-help">
+          <button type="button" class="cmd-header" onclick="toggle(this)">
+            <span class="cmd-icon" aria-hidden="true">📖</span>
+            <span class="cmd-meta">
+              <span class="cmd-name">/help</span>
+              <span class="cmd-desc">Interaktive Hilfe zu allen Bot-Befehlen</span>
+              <span class="cmd-badges">
+                <span class="badge badge-cd">Wartezeit: 5 s</span>
+                <span class="badge badge-ephem">Nur für Sie sichtbar</span>
+              </span>
+            </span>
+            <span class="cmd-toggle" aria-hidden="true"><span>Details</span><span>Einklappen</span></span>
+          </button>
+          <div class="cmd-body">
+            <p>Öffnet eine Liste. Wählen Sie einen Befehl für Aufruf, Rechte und Einschränkungen.</p>
+            <p>Die Hilfe zeigt an, ob ein Befehl deaktiviert oder für Sie gesperrt ist.</p>
+
+            <div class="usage-block">
+              <div class="usage-label">Verwendung</div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">SLASH</span>
+                <div class="usage-cmd">/help</div>
+              </div>
+              <div class="usage-row">
+                <span class="usage-type type-prefix">PRÄFIX</span>
+                <div class="usage-cmd">$$help</div>
+              </div>
+            </div>
+
+            <div class="note info">
+              <div class="note-icon">💡</div>
+              <div>🔒 kennzeichnet eingeschränkte Befehle. Durchgestrichene Befehle sind auf dem Server deaktiviert.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- /rank -->
+        <div class="cmd-card" id="cmd-rank">
+          <button type="button" class="cmd-header" onclick="toggle(this)">
+            <span class="cmd-icon" aria-hidden="true">🏆</span>
+            <span class="cmd-meta">
+              <span class="cmd-name">/rank</span>
+              <span class="cmd-desc">Mitgliederprofil und Rangliste</span>
+              <span class="cmd-badges">
+                <span class="badge badge-cd">Wartezeit: 5 s</span>
+              </span>
+            </span>
+            <span class="cmd-toggle" aria-hidden="true"><span>Details</span><span>Einklappen</span></span>
+          </button>
+          <div class="cmd-body">
+            <p>Die Profilkarte zeigt Avatar, Servernamen des Mitglieds, Discord-Namen, Level, Platz und Fortschritt. Die Rangliste zeigt bis zu zehn Mitglieder nach Gesamt-XP mit Level, Nachrichten und Sprachzeit.</p>
+
+            <div class="usage-block">
+              <div class="usage-label">Verwendung</div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">SLASH</span>
+                <div class="usage-cmd">/profile — eigenes Profil</div>
+              </div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">SLASH</span>
+                <div class="usage-cmd">/profile user:@Maria — anderes Profil</div>
+              </div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">SLASH</span>
+                <div class="usage-cmd">/rank top — Serverrangliste</div>
+              </div>
+            </div>
+
+            <div class="example">
+              <div class="example-header"><div class="dot"></div> Beispielantwort</div>
+              <div class="example-body">
+                <div class="ex-msg"><span class="user">@Maria</span> → <span class="cmd">/profile</span></div>
+                <div class="ex-reply">
+                  <div class="ex-embed-title">🏆 Maria</div>
+                  <div class="ex-embed-body">
+                    Level 3 · Platz 2 · 1.260 XP<br>
+                    340 XP bis zum nächsten Level<br>
+                    260 Nachrichten · 2 Std. 35 Min. im Sprachchat
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="note info">
+              <div class="note-icon" aria-hidden="true">ℹ️</div>
+              <div>Über die Schaltflächen öffnen Sie Profil und Rangliste oder aktualisieren die Ansicht. Die Nachricht wird auch nach dem Aktualisieren 15 Minuten nach dem Aufruf gelöscht.</div>
+            </div>
+
+            <h3>XP und Aktivität</h3>
+            <p>Jeder Server aktiviert die Rangliste separat. Standardmäßig gibt es 15 XP je gültiger Nachricht mit 60 Sekunden Wartezeit und 10 XP je voller Sprachminute mit zwei berechtigten Mitgliedern. Einstellungen und Multiplikatoren ändern die Werte.</p>
+            <p>Admins können XP und Aktivität zurücksetzen oder neue XP für Nachrichten und Sprachchat sperren. Bereits verdiente XP bleiben bei einer Sperre erhalten.</p>
+            <p>Aktivität zählt unabhängig von XP. Auch kurze Nachrichten und solche während der Wartezeit zählen. Sprachzeit zählt allein oder stumm, außer im AFK-Kanal. Ältere Daten umfassen nur mit XP belohnte Aktivität.</p>
+          </div>
+        </div>
+
+        <h3 class="command-group-title">Kanäle verwalten</h3>
+        <!-- /setregion -->
+        <div class="cmd-card" id="cmd-setregion">
+          <button type="button" class="cmd-header" onclick="toggle(this)">
+            <span class="cmd-icon" aria-hidden="true">🌍</span>
+            <span class="cmd-meta">
+              <span class="cmd-name">/setregion</span>
+              <span class="cmd-desc">Region des aktuellen Sprachkanals ändern</span>
+              <span class="cmd-badges">
+                <span class="badge badge-perm">Kanäle verwalten</span>
+                <span class="badge badge-cd">Wartezeit: 10 s</span>
+              </span>
+            </span>
+            <span class="cmd-toggle" aria-hidden="true"><span>Details</span><span>Einklappen</span></span>
+          </button>
+          <div class="cmd-body">
+            <p>Ändert die RTC-Region des aktuellen Sprachkanals. Eine nahe Region kann die Qualität verbessern.</p>
+
+            <div class="usage-block">
+              <div class="usage-label">Verwendung</div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">SLASH</span>
+                <div class="usage-cmd">/setregion — nächste Region</div>
+              </div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">SLASH</span>
+                <div class="usage-cmd">/setregion регион:rotterdam — Region wählen</div>
+              </div>
+              <div class="usage-row">
+                <span class="usage-type type-prefix">PRÄFIX</span>
+                <div class="usage-cmd">$$sreg — nächste Region (Kurzform)</div>
+              </div>
+            </div>
+
+            <div class="example">
+              <div class="example-header"><div class="dot"></div> Region auswählen</div>
+              <div class="example-body">
+                <div class="ex-msg"><span class="user">@user</span> → <span class="cmd">/setregion регион:rotterdam</span></div>
+                <div class="ex-reply green">
+                  <div class="ex-embed-title">🌍 Region geändert</div>
+                  <div class="ex-embed-body">
+                    &gt; Kanal: #Voice-1<br>
+                    &gt; Vorher: `🌐 Automatisch`<br>
+                    &gt; Jetzt: `🇳🇱 Rotterdam`<br>
+                    &gt; Mitglieder: `4`<br>
+                    &gt; Nachricht wird in 8 s gelöscht
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="example">
+              <div class="example-header"><div class="dot"></div> Schnellwechsel per Kurzform</div>
+              <div class="example-body">
+                <div class="ex-msg"><span class="user">@user</span> → <span class="cmd">$$sreg</span> (im Sprachkanal)</div>
+                <div class="ex-reply green">
+                  <div class="ex-embed-title">🌍 Region geändert</div>
+                  <div class="ex-embed-body">
+                    &gt; Vorher: `🇳🇱 Rotterdam` → Jetzt: `🇸🇬 Singapur`<br>
+                    &gt; Nachricht wird in 8 s gelöscht
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="example">
+              <div class="example-header"><div class="dot"></div> Fehler: kein Sprachkanal</div>
+              <div class="example-body">
+                <div class="ex-msg"><span class="user">@user</span> → <span class="cmd">/setregion</span> (außerhalb eines Sprachkanals)</div>
+                <div class="ex-reply yellow">
+                  <div class="ex-embed-title">🔇 Sie sind in keinem Sprachkanal</div>
+                  <div class="ex-embed-body">Treten Sie einem Sprachkanal bei und versuchen Sie es erneut.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="note info">
+              <div class="note-icon">ℹ️</div>
+              <div>Die Antwort wird nach 8 Sekunden gelöscht. Die Region ändert sich sofort für alle im Gespräch.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- /setstatus -->
+        <div class="cmd-card" id="cmd-setstatus">
+          <button type="button" class="cmd-header" onclick="toggle(this)">
+            <span class="cmd-icon" aria-hidden="true">💬</span>
+            <span class="cmd-meta">
+              <span class="cmd-name">/setstatus</span>
+              <span class="cmd-desc">Sprachkanalstatus festlegen oder löschen</span>
+              <span class="cmd-badges">
+                <span class="badge badge-perm">Kanäle verwalten</span>
+                <span class="badge badge-cd">Wartezeit: 10 s</span>
+              </span>
+            </span>
+            <span class="cmd-toggle" aria-hidden="true"><span>Details</span><span>Einklappen</span></span>
+          </button>
+          <div class="cmd-body">
+            <p>Der Text unter dem Kanalnamen ist für alle sichtbar. Sie können ihn ändern oder löschen.</p>
+
+            <div class="usage-block">
+              <div class="usage-label">Parameter</div>
+              <div class="table-scroll"><table>
+                <thead><tr><th>Parameter</th><th>Pflichtfeld</th><th>Beschreibung</th></tr></thead>
+                <tbody>
+                  <tr><td><code>канал (Kanal)</code></td><td>✅ Ja</td><td>Sprach- oder Bühnenkanal</td></tr>
+                  <tr><td><code>статус (Status)</code></td><td>❌ Nein</td><td>Bis zu 500 Zeichen. Zum Löschen leer lassen.</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+
+            <div class="usage-block">
+              <div class="usage-label">Verwendung</div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">SLASH</span>
+                <div class="usage-cmd">/setstatus канал:#Voice статус:🎮 Wir spielen CS2</div>
+              </div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">SLASH</span>
+                <div class="usage-cmd">/setstatus канал:#Voice — zum Löschen Status weglassen</div>
+              </div>
+            </div>
+
+            <div class="example">
+              <div class="example-header"><div class="dot"></div> Status festlegen</div>
+              <div class="example-body">
+                <div class="ex-msg"><span class="user">@admin</span> → <span class="cmd">/setstatus канал:#Voice-1 статус:🎮 Wir spielen CS2</span></div>
+                <div class="ex-reply green">
+                  <div class="ex-embed-title">📝 Status festgelegt</div>
+                  <div class="ex-embed-body">
+                    &gt; Kanal: #Voice-1<br>
+                    &gt; Status: 🎮 Wir spielen CS2<br>
+                    &gt; Nachricht wird in 10 s gelöscht
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="example">
+              <div class="example-header"><div class="dot"></div> Status löschen</div>
+              <div class="example-body">
+                <div class="ex-msg"><span class="user">@admin</span> → <span class="cmd">/setstatus канал:#Voice-1</span> (ohne Statusparameter)</div>
+                <div class="ex-reply green">
+                  <div class="ex-embed-title">🗑️ Status gelöscht</div>
+                  <div class="ex-embed-body">
+                    &gt; Kanal: #Voice-1<br>
+                    &gt; Kanalstatus gelöscht
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="command-group-title">Rollen verwalten</h3>
+        <!-- /rolereact -->
+        <div class="cmd-card" id="cmd-rolereact">
+          <button type="button" class="cmd-header" onclick="toggle(this)">
+            <span class="cmd-icon" aria-hidden="true">⭐</span>
+            <span class="cmd-meta">
+              <span class="cmd-name">/rolereact</span>
+              <span class="cmd-desc">Rollen mit Reaktionen auf Nachrichten verknüpfen</span>
+              <span class="cmd-badges">
+                <span class="badge badge-admin">Rollen verwalten</span>
+                <span class="badge badge-cd">Wartezeit: 3 s</span>
+                <span class="badge badge-ephem">Nur für Sie sichtbar</span>
+              </span>
+            </span>
+            <span class="cmd-toggle" aria-hidden="true"><span>Details</span><span>Einklappen</span></span>
+          </button>
+          <div class="cmd-body">
+
+            <div class="usage-block">
+              <div class="usage-label">Syntax</div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">Slash</span>
+                <div class="usage-cmd">/rolereact add message_id:ID emoji:🎮 role:@Роль [channel:#канал]</div>
+              </div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">Slash</span>
+                <div class="usage-cmd">/rolereact remove message_id:ID [emoji:🎮]</div>
+              </div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">Slash</span>
+                <div class="usage-cmd">/rolereact list [message_id:ID]</div>
+              </div>
+            </div>
+
+            <h3>Parameter</h3>
+            <div class="table-scroll"><table>
+              <thead><tr><th>Parameter</th><th>Pflichtfeld</th><th>Beschreibung</th></tr></thead>
+              <tbody>
+                <tr><td><code>message_id</code></td><td>✅</td><td>ID der Nachricht für die Reaktion</td></tr>
+                <tr><td><code>emoji</code></td><td>✅ (add/remove)</td><td>Unicode-Emoji oder eigenes Server-Emoji</td></tr>
+                <tr><td><code>role</code></td><td>✅ (add)</td><td>Rolle, die das Mitglied erhält oder verliert</td></tr>
+                <tr><td><code>channel</code></td><td>—</td><td>Kanal der Nachricht. Ohne Angabe sucht der Bot in allen Kanälen nach der ID.</td></tr>
+              </tbody>
+            </table></div>
+
+            <div class="note info">
+              <div class="note-icon">ℹ️</div>
+              <div>Die Rolle muss unter Ihrer höchsten Rolle und der Bot-Rolle liegen. Nur Sie sehen die Antworten.</div>
+            </div>
+
+            <div class="example">
+              <div class="example-header"><div class="dot"></div> Reaktion mit Rolle verknüpfen</div>
+              <div class="example-body">
+                <div class="ex-msg"><span class="user">@admin</span> → <span class="cmd">/rolereact add message_id:112233445566 emoji:🎮 role:@Геймер channel:#правила</span></div>
+                <div class="ex-reply green">
+                  <div class="ex-embed-title">✅ Verknüpfung erstellt</div>
+                  <div class="ex-embed-body">
+                    Reaktion 🎮 in #правила → Rolle @Геймер<br>
+                    Der Bot hat die Reaktion automatisch hinzugefügt.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="example">
+              <div class="example-header"><div class="dot"></div> Alle Verknüpfungen anzeigen</div>
+              <div class="example-body">
+                <div class="ex-msg"><span class="user">@admin</span> → <span class="cmd">/rolereact list</span></div>
+                <div class="ex-reply">
+                  <div class="ex-embed-title">📋 Reaktionsrollen</div>
+                  <div class="ex-embed-body">
+                    Nachricht 112233445566 (#правила)<br>
+                    &gt; 🎮 → @Геймер<br>
+                    &gt; ⚔️ → @Рейдер
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+
+        <h3 class="command-group-title">Server verwalten</h3>
+        <!-- /settings -->
+        <div class="cmd-card" id="cmd-settings">
+          <button type="button" class="cmd-header" onclick="toggle(this)">
+            <span class="cmd-icon" aria-hidden="true">⚙️</span>
+            <span class="cmd-meta">
+              <span class="cmd-name">/settings</span>
+              <span class="cmd-desc">Privates Einstellungsmenü in Discord</span>
+              <span class="cmd-badges">
+                <span class="badge badge-perm">Server verwalten</span>
+                <span class="badge badge-ephem">Nur für Sie sichtbar</span>
+              </span>
+            </span>
+            <span class="cmd-toggle" aria-hidden="true"><span>Details</span><span>Einklappen</span></span>
+          </button>
+          <div class="cmd-body">
+            <p>Öffnet die Servereinstellungen in Discord. Ändern Sie Präfix, Wartezeiten, Zugriff, Automatisierung, Rangliste oder Protokolle. Änderungen gelten sofort.</p>
+
+            <div class="usage-block">
+              <div class="usage-label">Verwendung</div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">SLASH</span>
+                <div class="usage-cmd">/settings — Einstellungen öffnen</div>
+              </div>
+            </div>
+
+            <div class="example">
+              <div class="example-header"><div class="dot"></div> Beispielantwort</div>
+              <div class="example-body">
+                <div class="ex-msg"><span class="user">@Администратор</span> → <span class="cmd">/settings</span></div>
+                <div class="ex-reply">
+                  <div class="ex-embed-title">⚙️ Kontrollzentrum</div>
+                  <div class="ex-embed-body">
+                    Wählen Sie z. B. Funktionen und Rangliste → Mitgliederrangliste → Sprachchat-XP.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p>Legen Sie Text- und Sprachchat-XP, Bedingungen und Multiplikatoren für Rollen, Kanäle und Mitglieder fest. Für Profiländerungen benötigt der Bot „Server verwalten“.</p>
+            <div class="note info">
+              <div class="note-icon" aria-hidden="true">ℹ️</div>
+              <div>Das persönliche Menü gilt 15 Minuten. Discord zeigt den Befehl standardmäßig Mitgliedern mit „Server verwalten“.</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="command-group-title">Bot-Administratoren</h3>
+        <!-- /log -->
+        <div class="cmd-card" id="cmd-log">
+          <button type="button" class="cmd-header" onclick="toggle(this)">
+            <span class="cmd-icon" aria-hidden="true">📋</span>
+            <span class="cmd-meta">
+              <span class="cmd-name">/log</span>
+              <span class="cmd-desc">Discord-Protokoll einrichten</span>
+              <span class="cmd-badges">
+                <span class="badge badge-admin">Serverbesitzer oder Bot-Administrator</span>
+                <span class="badge badge-perm">Standardmäßig Administratorrechte</span>
+                <span class="badge badge-cd">Wartezeit: 3 s</span>
+                <span class="badge badge-ephem">Nur für Sie sichtbar</span>
+              </span>
+            </span>
+            <span class="cmd-toggle" aria-hidden="true"><span>Details</span><span>Einklappen</span></span>
+          </button>
+          <div class="cmd-body">
+            <p>Protokolliert Serverereignisse in Threads eines Textkanals. Jede Kategorie hat einen eigenen Thread.</p>
+
+            <div class="usage-block">
+              <div class="usage-label">Unterbefehle</div>
+              <div class="usage-row"><span class="usage-type type-slash">SLASH</span><div class="usage-cmd">/log enable — Protokollierung fortsetzen</div></div>
+              <div class="usage-row"><span class="usage-type type-slash">SLASH</span><div class="usage-cmd">/log check — Protokoll prüfen</div></div>
+              <div class="usage-row"><span class="usage-type type-slash">SLASH</span><div class="usage-cmd">/log reset — Einstellungen zurücksetzen und Threads nach Möglichkeit archivieren</div></div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">SLASH</span>
+                <div class="usage-cmd">/log setup канал:#логи — Kanal einrichten</div>
+              </div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">SLASH</span>
+                <div class="usage-cmd">/log disable — Protokollierung deaktivieren</div>
+              </div>
+              <div class="usage-row">
+                <span class="usage-type type-slash">SLASH</span>
+                <div class="usage-cmd">/log status — Einstellungen anzeigen</div>
+              </div>
+            </div>
+
+            <h3>Ereigniskategorien</h3>
+            <div class="table-scroll"><table>
+              <thead><tr><th>Kategorie</th><th>Protokollierte Ereignisse</th></tr></thead>
+              <tbody>
+                <tr><td>members</td><td>Beitritte und Austritte</td></tr>
+                <tr><td>profiles</td><td>Änderungen an Spitznamen, Nutzernamen und Avataren</td></tr>
+                <tr><td>roles</td><td>Rollenänderungen</td></tr>
+                <tr><td>messages</td><td>Gelöschte und bearbeitete Nachrichten</td></tr>
+                <tr><td>voice</td><td>Betreten, Verlassen und Wechsel von Sprachkanälen</td></tr>
+                <tr><td>moderation</td><td>Sperren, Ausschlüsse und Entsperrungen</td></tr>
+              </tbody>
+            </table></div>
+
+            <div class="note info">
+              <div class="note-icon">ℹ️</div>
+              <div>Beim ersten Ereignis je aktiver Kategorie erstellt der Bot einen privaten Thread. Er muss den Kanal sehen, Nachrichten senden, Links einbetten, den Verlauf lesen, private Threads erstellen und darin schreiben können. Discord zeigt den Befehl eventuell nur Administratoren. Elancag prüft zusätzlich, ob der Aufrufer Serverbesitzer oder Bot-Administrator ist.</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+<section id="systems"><h2><span class="section-emoji" aria-hidden="true">🤖</span> Systeme</h2>
+ <h3>Mitgliederrangliste</h3>
+ <p>Mitglieder verdienen XP für Nachrichten und Sprachaktivität. Belohnungsrollen für Level und Sprachzeit entwickeln sich unabhängig. <a href="#cmd-rank">Ranglistenbefehle</a>.</p>
+ <h3>Veranstaltungen</h3>
+ <p><code>/event list</code> zeigt kommende Veranstaltungen. Wählen Sie „Dabei“ oder „Vielleicht“ in der Ankündigung. Der Bot zählt freie Plätze und erinnert Zusagende per Direktnachricht.</p>
+ <p><code>/event create</code> öffnet einen privaten Assistenten. Besitzer und Organisatoren veröffentlichen direkt. Bei aktivierter Prüfung können andere Mitglieder Anfragen stellen. Nach Freigabe erscheint die Veranstaltung im Ankündigungskanal.</p>
+ <p>Kanal, Zeitzone und optionalen privaten Prüfthread konfigurieren Sie mit <code>/event setup</code> oder unter Systeme → Veranstaltungen im Webpanel. Der Befehl <code>/event organizers</code> zeigt die Organisatorrollen. Wählen Sie eine Rolle zum Hinzufügen oder Entfernen unter <code>add</code> oder <code>remove</code>.</p>
+ <h3>Testfunktionen</h3>
+ <p>Die Sprache der Bot-Antworten lässt sich derzeit nur in Elancag Lab ändern.</p>
+ <p>Begrüßungen und Abzeichen finden Sie unter Systeme. Die Sprache des Bots ändern Sie unter Allgemein.</p>
+ </section>
+      <!-- ── ПРАВА И ДОСТУП ─────────────────────────────────── -->
+      <section id="access">
+        <h2><span class="section-emoji">🔒</span> Rechte und Zugriff</h2>
+
+        <p>Einige Befehle erfordern besondere Rechte oder sind nur für ausgewählte Mitglieder verfügbar.</p>
+
+        <div class="flow">
+          <div class="flow-step">
+            <div class="flow-num active">1</div>
+            <div class="flow-text"><strong>Globaler Bot-Administrator</strong> hat serverübergreifend Zugriff ohne Wartezeiten. Die Rolle wird in der Bot-Konfiguration vergeben.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num active">2</div>
+            <div class="flow-text"><strong>Bot-Administrator des Servers</strong> hat dieselben Rechte auf dem eigenen Server. Ein Bot-Administrator vergibt diese Rolle.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">3</div>
+            <div class="flow-text"><strong>Discord-Administrator</strong> — Berechtigung <code>Kanäle verwalten</code> — für <code>/setregion</code>, <code>/setstatus</code>.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">4</div>
+            <div class="flow-text"><strong>Ausgewählte Rollen oder Mitglieder</strong> — Administratoren können Zugriff gewähren für <code>/setregion</code> bestimmte Rollen oder Mitglieder in den Servereinstellungen.</div>
+          </div>
+        </div>
+
+        <div class="note">
+          <div class="note-icon">⚠️</div>
+          <div>Bei verweigertem Zugriff oder deaktivierten Befehlen wenden Sie sich an einen Serveradministrator.</div>
+        </div>
+      </section>
+
+      <!-- ── КУЛДАУНЫ ───────────────────────────────────────── -->
+      <section id="cooldown">
+        <h2><span class="section-emoji">⏳</span> Wartezeiten</h2>
+
+        <p>Die Standardwerte können je Server abweichen. Die Wartezeit bestimmt den Mindestabstand zwischen Aufrufen. Der Bot zeigt die Restzeit an.</p>
+
+        <div class="table-scroll"><table>
+          <thead><tr><th>Befehl</th><th>Wartezeit</th></tr></thead>
+          <tbody>
+            <tr><td><code>/ping</code></td><td>5 Sekunden</td></tr>
+            <tr><td><code>/rank</code></td><td>5 Sekunden</td></tr>
+            <tr><td><code>/help</code></td><td>5 Sekunden</td></tr>
+            <tr><td><code>/rolereact</code></td><td>3 Sekunden</td></tr>
+            <tr><td><code>/setregion</code></td><td>10 Sekunden</td></tr>
+            <tr><td><code>/setstatus</code></td><td>10 Sekunden</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="example">
+          <div class="example-header"><div class="dot"></div> Antwort während der Wartezeit</div>
+          <div class="example-body">
+            <div class="ex-msg"><span class="user">@user</span> → <span class="cmd">/ping</span> (zu früh)</div>
+            <div class="ex-reply yellow">
+              <div class="ex-embed-title">⏳ Bitte warten</div>
+              <div class="ex-embed-body">Sie können `/ping` wieder verwenden in <strong>3,2 s</strong>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note tip">
+          <div class="note-icon">💡</div>
+          <div>Bot-Administratoren müssen nicht warten.</div>
+        </div>
+      </section>
+
+      <!-- ── РЕГИОНЫ ────────────────────────────────────────── -->
+      <section id="regions">
+        <h2><span class="section-emoji">🌐</span> Regionen</h2>
+        <p>Alle Regionen für <code>/setregion</code>. In dieser Reihenfolge werden die Regionen gewechselt.</p>
+
+        <div class="regions">
+          <div class="region-item"><span>🌐</span> automatic</div>
+          <div class="region-item"><span>🇧🇷</span> brazil</div>
+          <div class="region-item"><span>🇭🇰</span> hongkong</div>
+          <div class="region-item"><span>🇮🇳</span> india</div>
+          <div class="region-item"><span>🇯🇵</span> japan</div>
+          <div class="region-item"><span>🇳🇱</span> rotterdam</div>
+          <div class="region-item"><span>🇸🇬</span> singapore</div>
+          <div class="region-item"><span>🇿🇦</span> southafrica</div>
+          <div class="region-item"><span>🇦🇺</span> sydney</div>
+          <div class="region-item"><span>🇺🇸</span> us-central</div>
+          <div class="region-item"><span>🇺🇸</span> us-east</div>
+          <div class="region-item"><span>🇺🇸</span> us-south</div>
+          <div class="region-item"><span>🇺🇸</span> us-west</div>
+        </div>
+
+        <div class="note info" style="margin-top:16px">
+          <div class="note-icon">ℹ️</div>
+          <div><code>automatic</code> lässt Discord die beste Region wählen. Empfohlen, wenn Sie unsicher sind.</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function setCommandOpen(card, open) {
+    card.classList.toggle('open', open);
+    card.querySelector('.cmd-header').setAttribute('aria-expanded', String(open));
+    card.querySelector('.cmd-body').inert = !open;
+  }
+
+  function toggle(header) {
+    const card = header.closest('.cmd-card');
+    setCommandOpen(card, !card.classList.contains('open'));
+  }
+
+  const linked = Array.from(document.querySelectorAll('.nav-link[href^="#"]'), link => ({
+    link,
+    el: document.getElementById(link.hash.slice(1)),
+  })).filter(item => item.el);
+
+  function activateLink(active) {
+    for (const { link } of linked) {
+      link.classList.toggle('active', link === active);
+      if (link === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  function reveal(item) {
+    if (!item) return;
+    if (item.el.matches('.cmd-card')) setCommandOpen(item.el, true);
+    activateLink(item.link);
+  }
+
+  function updateActive() {
+    if (!linked.length) return;
+    const offset = parseFloat(getComputedStyle(linked[0].el).scrollMarginTop) || 0;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom) {
+      const selected = linked.find(({ link, el }) => {
+        const bounds = el.getBoundingClientRect();
+        return link.hash === location.hash && bounds.bottom > offset && bounds.top < window.innerHeight;
+      });
+      activateLink((selected ?? linked.at(-1)).link);
+      return;
+    }
+
+    let best = linked[0].link;
+    let bestTop = -Infinity;
+    for (const { link, el } of linked) {
+      const top = el.getBoundingClientRect().top;
+      if (top <= offset + 2 && top >= bestTop) {
+        bestTop = top;
+        best = link;
+      }
+    }
+    activateLink(best);
+  }
+
+  for (const item of linked) {
+    item.link.addEventListener('click', event => {
+      if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) reveal(item);
+    });
+  }
+  function revealFragment() {
+    const item = linked.find(({ link }) => link.hash === location.hash);
+    if (item) reveal(item);
+    else updateActive();
+  }
+  window.addEventListener('hashchange', revealFragment);
+  window.addEventListener('scroll', updateActive, { passive: true });
+  revealFragment();
+</script>
+
+</body>
+</html>

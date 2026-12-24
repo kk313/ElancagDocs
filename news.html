@@ -78,11 +78,23 @@
   }
 }
 .language-control button:active { background: #425890; color: white; }
+
+.language-control .language-list:not([hidden]) {
+  display:grid; position:fixed; z-index:10000; gap:2px; padding:5px;
+  background:#1e2432; border:1px solid #485675; border-radius:12px;
+  box-shadow:0 12px 30px #04091460;
+}
+.language-control .language-list[hidden] { display:none }
+.language-control button[data-language-toggle] { gap:9px; padding-inline:9px; }
+.language-control button[aria-expanded=true] { background:#344568; color:white }
+.language-control button svg { width:21px; height:14px; border-radius:2px; }
+.language-control button svg.language-symbol { width:19px; height:19px }
+.language-control .language-list button { width:44px; height:42px; padding:0; }
 </style>
 <script data-site-language>
 (() => {
   const key = 'elancag:ui-language';
-  const valid = value => value === 'ru' || value === 'en';
+  const valid = value => ['ru','en','de','uk'].includes(value);
   let choice;
   const saved = () => {
     try { return localStorage.getItem(key); } catch { return null; }
@@ -112,25 +124,73 @@
     history.replaceState(history.state,'',url);
   };
   const flag = {
+    de:'<path fill="#161619" d="M0 0h18v12H0z"/><path fill="#e33338" d="M0 4h18v8H0z"/><path fill="#ffce34" d="M0 8h18v4H0z"/>',
+    uk:'<path fill="#2470ca" d="M0 0h18v12H0z"/><path fill="#ffda38" d="M0 6h18v6H0z"/>',
     ru:'<path fill="#fff" d="M0 0h18v12H0z"/><path fill="#2450a4" d="M0 4h18v8H0z"/><path fill="#c93545" d="M0 8h18v4H0z"/>',
     en:'<path fill="#21386c" d="M0 0h18v12H0z"/><path stroke="#fff" stroke-width="2.4" d="m0 0 18 12M18 0 0 12"/><path stroke="#d55062" d="m0 0 18 12M18 0 0 12"/><path stroke="#fff" stroke-width="4" d="M9 0v12M0 6h18"/><path stroke="#d55062" stroke-width="2" d="M9 0v12M0 6h18"/>',
   };
-  const buttons = Object.entries({ru:'Русский',en:'English'}).map(([code,name]) =>
-    `<button type="button" lang="${code}" data-language-choice="${code}" aria-label="${name}" aria-pressed="false"><svg viewBox="0 0 18 12" width="18" height="12" aria-hidden="true">${flag[code]}</svg><span>${code.toUpperCase()}</span></button>`).join('');
-  const controls = (onChange,scope = document) => {
-    for (const element of scope.querySelectorAll('[data-language-control]')) {
-      if (!element.children.length) {
-        element.setAttribute('role','group');
-        element.innerHTML = buttons;
-        if (onChange) element.addEventListener('click',event => {
-          const value = event.target.closest('button')?.dataset.languageChoice;
-          if (valid(value) && value !== choice) onChange(value,event);
-        });
-      }
-      element.setAttribute('aria-label',choice === 'en' ? 'Interface language' : 'Язык интерфейса');
-      for (const button of element.children) button.setAttribute('aria-pressed',String(button.dataset.languageChoice === choice));
+  const names = {ru:'Русский',en:'English',de:'Deutsch',uk:'Українська'};
+  const labels = {ru:'Язык интерфейса',en:'Interface language',de:'Sprache',uk:'Мова інтерфейсу'};
+  const image = code => `<svg viewBox="0 0 18 12" aria-hidden="true">${flag[code]}</svg>`;
+  const icon = '<svg class="language-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M8 3v2M12 5Q10 14 3 17M5 9q2 4 6 6M13 21l4-11 4 11M15 17h4"/></svg>';
+  const buttons = Object.entries(names).map(([code,name]) =>
+    `<button type="button" lang="${code}" data-language-choice="${code}" title="${name}" aria-label="${name}">${image(code)}</button>`).join('');
+  function mount(element,onChange) {
+    element.innerHTML = `<button type="button" data-language-toggle aria-expanded="false"></button><div class="language-list" role="group" hidden>${buttons}</div>`;
+    const [toggle,list] = element.children;
+    function close() {
+      list.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
     }
-  };
+    function position() {
+      if (list.hidden) return;
+      const rect = toggle.getBoundingClientRect();
+      list.style.left = Math.max(6,Math.min(innerWidth-list.offsetWidth-6,rect.left+(rect.width-list.offsetWidth)/2))+'px';
+      list.style.top = (rect.bottom+list.offsetHeight+12 > innerHeight ? rect.top-list.offsetHeight-6 : rect.bottom+6)+'px';
+    }
+    toggle.onclick = () => {
+      if (!list.hidden) return close();
+      list.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      position();
+      list.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    };
+    list.onclick = event => {
+      const value = event.target.closest('button')?.dataset.languageChoice;
+      if (!valid(value)) return;
+      close();
+      toggle.focus({preventScroll:true});
+      if (value !== choice) onChange(value,event);
+    };
+    element.addEventListener('keydown',event => {
+      if (list.hidden) return;
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        close();
+        toggle.focus();
+      } else if (['ArrowDown','ArrowUp'].includes(event.key)) {
+        event.preventDefault();
+        const items = [...list.children];
+        items[(items.indexOf(document.activeElement)+(event.key==='ArrowDown'?1:-1)+items.length)%items.length].focus();
+      }
+    });
+    for (const type of ['pointerdown','focusin']) document.addEventListener(type,event=>{
+      if (!element.contains(event.target)) close();
+    });
+    window.addEventListener('resize',position);
+    document.addEventListener('scroll',position,true);
+  }
+  function controls(onChange,scope=document) {
+    for (const element of scope.querySelectorAll('[data-language-control]')) {
+      if (!element.children.length) mount(element,onChange);
+      const [toggle,list] = element.children;
+      toggle.innerHTML = icon+image(choice);
+      toggle.title = labels[choice];
+      toggle.setAttribute('aria-label',labels[choice]+', '+names[choice]);
+      list.setAttribute('aria-label',labels[choice]);
+      for (const button of list.children) button.setAttribute('aria-pressed',String(button.dataset.languageChoice===choice));
+    }
+  }
   window.elancagLanguage = {start,remember,link,clean,controls};
 })();
 (() => {
@@ -140,8 +200,8 @@
   function navigate(value) {
     const url = new URL(location.href);
     const file = url.pathname.endsWith('/') ? 'index.html' : url.pathname.split('/').pop();
-    const stem = file.replace(/(?:\.en)?\.html$/,'');
-    const target = new URL('./'+stem+(value==='en'?'.en':'')+'.html',url);
+    const stem = file.replace(/(?:\.(?:en|de|uk))?\.html$/,'');
+    const target = new URL('./'+stem+(value==='ru'?'':'.'+value)+'.html',url);
     target.search = url.search;
     target.hash = url.hash;
     location.replace(language.link(target.href,value));
@@ -162,7 +222,7 @@
         sessionStorage.removeItem(focusKey);
         window.addEventListener('load',()=>{
           requestAnimationFrame(()=>{
-            const active = document.querySelector('[data-language-choice][aria-pressed=true]');
+            const active = document.querySelector('[data-language-toggle]');
             active?.classList.add('language-arrived');
             active?.focus({preventScroll:true});
           });
@@ -174,8 +234,8 @@
       if (target.hostname === 'panel.elancag.ru') {
         anchor.href = language.link(target.href);
       } else if (target.origin === location.origin && anchor.getAttribute('href').startsWith('./') &&
-          /\/(?:index|docs|roadmap|news)(?:\.en)?\.html$/.test(target.pathname)) {
-        target.pathname = target.pathname.replace(/(?:\.en)?\.html$/,preferred === 'en' ? '.en.html' : '.html');
+          /\/(?:index|docs|roadmap|news)(?:\.(?:en|de|uk))?\.html$/.test(target.pathname)) {
+        target.pathname = target.pathname.replace(/(?:\.(?:en|de|uk))?\.html$/,preferred === 'ru' ? '.html' : '.'+preferred+'.html');
         anchor.href = language.link(target.href);
       }
     }
@@ -649,17 +709,17 @@ from { color: #fff; transform: translateY(1px) scale(.98); }
 to { color: #bec9ff; transform: translateY(0) scale(1); }
 }
 body[data-news-archive] {
-margin: 0;
-min-height: 100vh;
-color-scheme: dark;
-background: #141821;
-font: 16px/1.55 Inter, "Segoe UI", system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  color-scheme: dark;
+  background: #141821;
+  font: 16px/1.55 Inter, "Segoe UI", system-ui, sans-serif;
 }
 .news-page {
-box-sizing: border-box;
-width: min(100% - 32px, 920px);
-margin-inline: auto;
-color: #eef2ff;
+  box-sizing: border-box;
+  width: min(100% - 32px, 920px);
+  margin-inline: auto;
+  color: #eef2ff;
 }
 .news-page { padding-block: clamp(32px, 6vw, 72px); }
 .news-page h1, .news-page h2 { margin: 0; overflow-wrap: anywhere; }
@@ -667,12 +727,12 @@ color: #eef2ff;
 .news-heading h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.12; }
 .news-heading p { color: #bdc9df; margin: 8px 0 0; }
 .news-entry {
-padding: clamp(16px, 3vw, 28px);
-border: 1px solid #3c4760;
-border-inline-start: 4px solid #8997ff;
-border-radius: 12px;
-background: #202638;
-line-height: 1.55;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid #3c4760;
+  border-inline-start: 4px solid #8997ff;
+  border-radius: 12px;
+  background: #202638;
+  line-height: 1.55;
 }
 .news-entry { scroll-margin-block-start: 100px; }
 .news-entry + .news-entry { margin-block-start: 16px; }
@@ -680,19 +740,37 @@ line-height: 1.55;
 .news-entry time { display: block; color: #bdc9df; font-size: 14px; margin-block-end: 8px; }
 .news-entry h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; text-wrap: balance; color: #f5f7ff; }
 .news-entry p { margin: 12px 0 0; color: #d3dcf1; overflow-wrap: anywhere; }
-.news-entry .news-panel-link {
-box-sizing: border-box;
-display: inline-flex; align-items: center; min-height: 34px; padding: 3px 10px;
-border: 1px solid #66769e; border-radius: 7px; color: #eef2ff; background: #303c5b; font: inherit;
-margin-block-start: 12px;
-}
-.news-entry .news-panel-link:hover { background: #3a486c; }
-@media (pointer: coarse) {
-.news-entry .news-panel-link { min-height: 44px; }
-}
 .news-skip { position: absolute; z-index: 20; left: 12px; top: 12px; padding: 10px; background: #202638; color: white; }
 .news-skip:not(:focus) { clip-path: inset(50%); }
 .news-page :focus-visible, .news-skip:focus-visible { outline: 2px solid #bac5ff; outline-offset: 3px; }
+
+.news-entry {
+  position:relative;
+  isolation:isolate;
+  padding-inline-end:clamp(54px,8vw,76px);
+  background:radial-gradient(ellipse at 86% 0%,#617fe326,transparent 58%),linear-gradient(116deg,#222b40,#1b2130);
+}
+.news-entry time { display:flex; align-items:center; gap:9px; }
+.news-entry h2, .news-entry time { padding-inline-end:140px }
+.news-entry h2 { min-height:51px }
+.news-icon, .news-panel-link svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+.news-icon { color:#b3bfff }
+.news-art { position:absolute; top:10px; right:60px; width:126px; pointer-events:none }
+.news-entry .news-panel-link {
+  display:grid; place-items:center; position:absolute; inset:0 0 0 auto; width:48px;
+  border-inline-start:1px solid #aebeff24; border-radius:0 11px 11px 0;
+  color:#e7edff; background:linear-gradient(#647df508,#7d93ff32,#647df508);
+}
+.news-panel-link svg { border-radius:50%; padding:6px; background:#556dc7; box-shadow:0 3px 14px #1319345c }
+.news-entry .news-panel-link:is(:hover,:focus-visible) { background:#667feb45 }
+.news-entry .news-panel-link:is(:hover,:focus-visible) svg { background:#647bdf }
+@media(max-width:600px){
+  .news-entry .news-panel-link { width:44px }
+  .news-art { width:72px; right:49px; top:3px }
+  .news-entry time { padding-inline-end:64px; min-height:27px }
+  .news-entry h2 { padding:0; min-height:0; font-size:22px }
+  .news-entry p { font-size:15px }
+}
 </style>
 <script data-public-script>
 (() => {
@@ -762,7 +840,7 @@ margin-block-start: 12px;
 <a class="news-skip" href="#news">К новостям</a>
 <header class="public-topbar">
   <a class="public-brand" href="./index.html" aria-label="Elancag — главная"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%235865f2%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Segoe UI,Arial,sans-serif%22 font-size=%2248%22 font-weight=%22700%22 fill=%22%23fff%22%3Ee%3C/text%3E%3C/svg%3E" alt="" width="32" height="32">Elancag</a>
-  
+
   <button type="button" class="public-menu-toggle" aria-expanded="false" aria-controls="public-menu-panel" aria-label="Меню сайта"><span aria-hidden="true"></span></button>
   <div class="public-menu-panel" id="public-menu-panel">
     <nav class="public-links" aria-label="Страницы сайта">
@@ -779,31 +857,52 @@ margin-block-start: 12px;
     <h1>Новости Elancag</h1>
     <p>Обновления бота и веб-панели.</p>
   </header>
-  <article class="news-entry" id="welcome-public" aria-labelledby="title-welcome-public">
-      <time datetime="2026-12-21">21 декабря 2026 г.</time>
+  <article class="news-entry" id="welcome-public" aria-labelledby="title-welcome-public"><svg class="news-art" viewBox="0 0 152 98" aria-hidden="true">
+      <g fill="#758aff" stroke="#adbcff" stroke-width="1.4">
+        <rect x="29" y="21" width="87" height="59" rx="13" fill-opacity=".09" stroke-opacity=".5" transform="rotate(-13 72 51)"/>
+        <rect x="41" y="20" width="86" height="60" rx="13" fill="#35477d" transform="rotate(6 84 50)"/>
+        <path d="M22 18v12m-6-6h12m102 46v14m-7-7h14M111 4v8m-4-4h8"/>
+      </g>
+      <path d="M3 5h18v14H3z M3 6l9 7 9-7" transform="translate(61 27) scale(1.9)" fill="none" stroke="#e4eaff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+      <time datetime="2026-12-21"><svg class="news-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>21 декабря 2026 г.</time>
       <h2 id="title-welcome-public">Приветствия для новых участников</h2>
       <p>Теперь на любом сервере можно встретить новичка личной карточкой и подсказать, где найти правила.</p>
       <p>Выберите текстовый канал в разделе «Системы» → «Приветствия» или через /settings в Discord. Пока канал не выбран, бот ничего не отправляет.</p>
       <p>Оставьте встроенные приветствия, напишите своё или добавьте три фразы для случайного выбора. Например, «Привет, {имя}! Рады видеть тебя на сервере „{сервер}“». Elancag подставит имя участника и название сервера.</p>
       <p>Добавьте ссылку на канал с правилами. Если у бота есть право прикреплять файлы, он отправит карточку с аватаром вместе с текстом.</p>
-      <a class="news-panel-link" href="https://panel.elancag.ru/">Открыть панель</a>
+      <a class="news-panel-link" href="https://panel.elancag.ru/" title="Открыть панель" aria-label="Открыть панель"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </article>
-  <article class="news-entry" id="rooms-badges-public" aria-labelledby="title-rooms-badges-public">
-      <time datetime="2026-12-21">21 декабря 2026 г.</time>
+  <article class="news-entry" id="rooms-badges-public" aria-labelledby="title-rooms-badges-public"><svg class="news-art" viewBox="0 0 152 98" aria-hidden="true">
+      <g fill="#758aff" stroke="#adbcff" stroke-width="1.4">
+        <rect x="29" y="21" width="87" height="59" rx="13" fill-opacity=".09" stroke-opacity=".5" transform="rotate(-13 72 51)"/>
+        <rect x="41" y="20" width="86" height="60" rx="13" fill="#35477d" transform="rotate(6 84 50)"/>
+        <path d="M22 18v12m-6-6h12m102 46v14m-7-7h14M111 4v8m-4-4h8"/>
+      </g>
+      <path d="M8 16l-2 6 6-3 6 3-2-6 M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M9 9l2 2 4-4" transform="translate(61 27) scale(1.9)" fill="none" stroke="#e4eaff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+      <time datetime="2026-12-21"><svg class="news-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16l-2 6 6-3 6 3-2-6 M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M9 9l2 2 4-4"/></svg>21 декабря 2026 г.</time>
       <h2 id="title-rooms-badges-public">Бейджики и временные голосовые комнаты</h2>
       <p>На всех серверах можно отмечать достижения участников и создавать личные голосовые комнаты.</p>
       <p>Выдайте бейджик одному участнику или целой команде. Чтобы награда появлялась автоматически, задайте порог опыта или времени в голосовых каналах. Участники увидят свои бейджики в /profile.</p>
       <p>Зайдите в канал создания комнат. Elancag откроет голосовую комнату прямо под ним и перенесёт вас туда. Настройте её заранее в «Моём шаблоне» или управляйте доступом во время встречи через «Мой канал». После выхода последнего участника комната сразу удалится.</p>
       <p>Обе функции настраиваются в разделе «Системы». Владелец сервера также может подготовить вход и разместить панель кнопок через /rooms setup.</p>
-      <a class="news-panel-link" href="https://panel.elancag.ru/">Открыть панель</a>
+      <a class="news-panel-link" href="https://panel.elancag.ru/" title="Открыть панель" aria-label="Открыть панель"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </article>
-  <article class="news-entry" id="new-web-panel" aria-labelledby="title-new-web-panel">
-      <time datetime="2026-12-07">7 декабря 2026 г.</time>
+  <article class="news-entry" id="new-web-panel" aria-labelledby="title-new-web-panel"><svg class="news-art" viewBox="0 0 152 98" aria-hidden="true">
+      <g fill="#758aff" stroke="#adbcff" stroke-width="1.4">
+        <rect x="29" y="21" width="87" height="59" rx="13" fill-opacity=".09" stroke-opacity=".5" transform="rotate(-13 72 51)"/>
+        <rect x="41" y="20" width="86" height="60" rx="13" fill="#35477d" transform="rotate(6 84 50)"/>
+        <path d="M22 18v12m-6-6h12m102 46v14m-7-7h14M111 4v8m-4-4h8"/>
+      </g>
+      <path d="M3 4h18v16H3z M3 9h18 M9 9v11" transform="translate(61 27) scale(1.9)" fill="none" stroke="#e4eaff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+      <time datetime="2026-12-07"><svg class="news-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3z M3 9h18 M9 9v11"/></svg>7 декабря 2026 г.</time>
       <h2 id="title-new-web-panel">Новая веб-панель Elancag</h2>
       <p>Владельцам серверов стало проще управлять настройками с телефона, находить команды и настраивать награды.</p>
       <p>После входа через Discord открывается новая панель. На телефоне стало проще переходить между разделами, а поиск по командам помогает быстро найти нужную настройку. Настройки наград занимают меньше места. Если действие не удалось, панель показывает понятное сообщение об ошибке.</p>
       <p>Если вам привычнее прежняя панель, она доступна по адресу /classic.</p>
-      <a class="news-panel-link" href="https://panel.elancag.ru/">Открыть панель</a>
+      <a class="news-panel-link" href="https://panel.elancag.ru/" title="Открыть панель" aria-label="Открыть панель"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </article>
 </main>
 </body>
