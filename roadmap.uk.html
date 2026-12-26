@@ -1071,9 +1071,150 @@ body :is(.brand .mark,.public-topbar .public-invite,.reply-preview b,.discord-de
 .page-home .discord-demo,.page-home .cta .btn-primary{box-shadow:0 12px 50px var(--halo)}
 .page-home .discord-demo span{color:var(--season-accent);background:var(--raised)}
 </style>
-</head>
+<style>/* Shared dimensions and semantic aliases. Seasonal palettes supply the colours. */
+:root{
+ --ds-space:8px;--ds-radius:12px;--ds-control:44px;
+ --ds-ink:var(--text,#f3f7ff);--ds-dim:var(--muted,#bacade);
+ --ds-line:var(--line,#394963);--ds-paper:var(--panel,#1c283b);
+ --ds-accent:var(--season-accent,#abbaff);--ds-surface:var(--field,#141d2c);
+ --ds-ring:0 0 0 3px color-mix(in srgb,var(--ds-accent) 28%,transparent)
+}
+body :is(button,input,summary,select,a,textarea):focus-visible{outline:2px solid var(--ds-accent);outline-offset:3px}
+body :is(button,a,summary){touch-action:manipulation}
+body :is(h1,h2,h3){text-wrap:balance;overflow-wrap:anywhere}
+body :is(button,input,textarea,select){font-family:inherit}
+body :is(.ds-btn,.ds-search,.ds-tabs button,.discord-demo button,.ds-copy,.ds-link){
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--ds-control);
+ padding:8px 14px;box-sizing:border-box;font:600 14px/1.35 'Segoe UI',system-ui,sans-serif;
+ background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:10px;color:var(--ds-ink);
+ cursor:pointer;text-decoration:none;transition:background-color .16s,border-color .16s
+}
+body :is(.ds-btn,.ds-copy,.ds-tabs button,.discord-demo button,.ds-link):hover{border-color:var(--ds-accent)}
+.ds-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+body .ds-tabs button[aria-pressed=true],body .discord-demo button[aria-pressed=true]{background:var(--ds-accent);color:#112039;border-color:transparent;box-shadow:none}
+.ds-skip{position:fixed;left:8px;top:-150px;background:var(--ds-paper);color:var(--ds-ink);padding:12px;z-index:500}
+.ds-skip:focus{top:12px}
+body .ds-link{background:transparent;color:var(--ds-accent);border-color:transparent}
+body .public-topbar .ds-panel{color:var(--ds-accent);font-weight:650}
+.page-home .landing .hero-name{font-size:clamp(64px,7vw,106px);letter-spacing:-.06em}
+.page-home .landing .subtitle{max-width:37ch;text-wrap:pretty}
+.page-home .discord-demo{border-radius:16px;box-shadow:0 28px 60px #060e2159,0 0 60px var(--halo)}
+.discord-demo .ds-tabs{margin:0 0 12px;gap:4px}
+body .discord-demo button{font-size:13px;padding:7px 10px}
+body .discord-demo .ds-tabs button{min-height:38px;background:transparent;color:#c5cfdf;border-color:transparent}
+body .discord-demo .ds-tabs button[aria-pressed=true]{color:var(--ds-accent);background:var(--raised,#32435a)}
+.discord-demo .embed{font-variant-numeric:tabular-nums}
+body .discord-demo .ds-expand{width:100%;padding:0;background:transparent;cursor:zoom-in}
+body .discord-demo .ds-expand img{margin:0}
+
+
+
+
+body .ds-search{display:block;width:100%;max-width:640px;margin:18px 0 8px;cursor:text;font-size:16px}
+.ds-results{display:grid;gap:6px;margin:12px 0}
+.ds-results a{display:block;padding:10px 12px;background:var(--ds-paper);border-left:3px solid var(--ds-accent);color:var(--ds-ink);text-decoration:none}
+.ds-results a:hover{color:var(--ds-accent)}
+.page-docs .hero{padding-block:32px}
+.page-docs .cmd-card{scroll-margin-top:110px}
+.page-docs .cmd-card .usage-row{flex-wrap:wrap}
+.page-docs .usage-cmd{min-width:0;overflow-wrap:anywhere;flex:1 1 160px}
+body .ds-copy{margin-left:auto;font-size:12px;color:var(--ds-accent)}
+body .ds-note{padding:14px 16px;border-inline-start:3px solid var(--ds-accent);background:var(--ds-paper);color:var(--ds-ink);font-size:15px;line-height:1.55}
+body .ds-top{display:inline-block;margin:12px 0;color:var(--ds-accent);font-weight:600}
+.page-roadmap .hero{padding:clamp(36px,6vw,84px) 20px 32px}
+.page-roadmap .hero h1{font-size:clamp(27px,6.6vw,68px);overflow-wrap:anywhere;hyphens:auto}
+.page-roadmap .board{gap:20px}
+.page-roadmap .col .card+.card{border-top:1px solid var(--ds-line)}
+.page-roadmap .col-body .card{padding-block:18px}
+.page-roadmap .col-count{font-variant-numeric:tabular-nums}
+.page-roadmap .col-title{min-width:0;overflow-wrap:anywhere}
+.page-roadmap .col-header{gap:10px}
+body .news-entry{border-radius:var(--ds-radius);padding-block:24px}
+body .news-entry[hidden],body [data-demo-pane][hidden],body .ds-more[hidden]{display:none}
+body .news-entry p{max-width:68ch;line-height:1.65}
+body .news-entry .ds-more{margin-top:12px}
+body .news-entry .ds-more[open] summary{margin-bottom:14px}
+.ds-more>summary{cursor:pointer;color:var(--ds-accent);padding-block:10px;font-weight:650}
+body .news-entry .news-panel-link{align-items:center}
+body .news-entry .news-panel-link span{display:none}
+body .news-entry .news-art{opacity:.83}
+body .workspace .card,body .login-card{border-radius:var(--ds-radius)}
+body .workspace .card-head{padding-block:15px}
+body .workspace .card-head h2{font-size:18px;line-height:1.35}
+body .workspace :is(.button,.select-button,.option){min-height:var(--ds-control)}
+body .workspace .card :is(.row,.setting-row){border-color:color-mix(in srgb,var(--ds-line) 58%,transparent)}
+body .workspace .muted,body .workspace .hint{color:var(--ds-dim);line-height:1.5}
+body .workspace .savebar{box-shadow:0 -8px 32px #080f1c33}
+body .login-admin>summary{cursor:pointer;min-height:44px;line-height:1.5;font-weight:650;padding:10px 0;color:var(--ds-accent)}
+body .login-admin[open]>summary{margin-bottom:8px}
+.ds-sample{margin:16px;background:var(--ds-surface);padding:16px;border-radius:10px;border-inline-start:3px solid var(--ds-accent);display:grid;gap:8px;line-height:1.5}
+.ds-sample small{color:var(--ds-accent);font-weight:600}
+.ds-sample strong{font-size:18px}
+.ds-sample span{color:var(--ds-dim);overflow-wrap:anywhere}
+.ds-sample b{font-size:13px;font-weight:500}
+.ds-group{padding:0 16px 10px}
+.ds-group summary{padding:14px 0;color:var(--ds-accent);cursor:pointer;font-weight:600}
+@media(max-width:900px){
+ .page-home .landing .hero-name{font-size:clamp(50px,13vw,74px)}
+ .page-home .discord-demo{transform:none;width:100%;margin-inline:0;box-sizing:border-box}
+ .page-home .landing-stage{height:auto;overflow:visible}
+ .page-home .landing .cta{display:flex;flex-wrap:wrap}
+ body .news-entry .news-panel-link{position:static;width:auto;min-width:0;height:auto;min-height:44px;margin:14px 0 0;display:inline-flex;gap:9px;padding:6px 12px;border:1px solid var(--ds-line);border-radius:10px;color:var(--ds-accent)}
+ body .news-entry .news-panel-link span{display:inline;position:static;width:auto;height:auto;clip-path:none;clip:auto;white-space:normal}
+ body .news-entry .news-panel-link svg{display:none}
+ body .news-entry{padding:18px}
+ body .workspace .top{padding-top:16px}
+ body:has(.workspace) .rail{padding-top:20px}
+ body .discord-demo .ds-tabs button{min-height:44px}
+ .page-docs .hero{padding-block:22px}
+}
+@media(max-width:500px){
+ body .page-home .discord-demo,.page-home .landing .discord-demo{padding:14px}
+ .discord-demo .byline{padding-left:36px;min-height:30px}
+ body .public-topbar{min-height:66px}
+ body .discord-demo .ds-tabs button{padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){body :is(.ds-btn,.ds-copy,.ds-tabs button,.discord-demo button){transition:none}}
+
+
+.ds-subhead{font-size:14px;color:var(--ds-accent);margin:18px 0 2px;padding:10px 0 6px;border-bottom:1px solid var(--ds-line)}
+body .ds-sample{background:radial-gradient(ellipse at 100% 0%,var(--halo),transparent 72%),var(--ds-surface);margin:12px 0}
+body .ds-sample b{color:var(--ds-accent);font-weight:600}
+body .discord-demo [hidden]{display:none!important}
+
+body .discord-demo .ds-expand{border:0;display:block;margin-block:12px}
+body .discord-demo .demo-art{max-height:206px;object-fit:contain}
+body .discord-demo .embed p{font-size:14px;color:#d4d7e5;line-height:1.55;margin:6px 0}
+body .discord-demo .ds-expand:hover{outline:2px solid var(--ds-accent);outline-offset:2px}
+body .news-entry .news-art{max-width:22%}
+body .news-entry .ds-more>summary{min-height:44px;box-sizing:border-box}
+@media(min-width:1050px){
+ .page-roadmap .board{display:grid;grid-template-columns:1.25fr 1fr;align-items:start}
+ .page-roadmap #available{grid-row:span 2}
+ .page-roadmap .col-body .card{padding-block:14px}
+ body .workspace .command-tools{display:grid;grid-template-columns:minmax(210px,1fr) auto;gap:8px 20px;align-items:center}
+ body .workspace .command-tools label{grid-column:1/-1}
+}
+@media(max-width:980px){
+ body .rail::after{display:none}
+ body:has(.workspace) .rail{padding-block:18px 8px;min-height:80px;height:auto}
+ body .workspace .top{padding-block:4px;min-height:44px}
+}
+
+.page-home .discord-demo :is(.embed,.ds-expand),.page-home .discord-demo{overflow:visible}
+.page-home .discord-demo .ds-expand{position:relative;background:transparent;box-shadow:none}
+.page-home .discord-demo .ds-expand img{pointer-events:none;transition:transform .19s ease-out,box-shadow .19s ease-out}
+.page-home .discord-demo .ds-expand[aria-pressed=true]{cursor:zoom-out;z-index:3;outline:none}
+.page-home .discord-demo .ds-expand[aria-pressed=true] img{
+ transform:scale(var(--zoom));box-shadow:0 12px 32px #02091799,0 0 0 1px var(--ds-accent)
+}
+.page-home .discord-demo .ds-expand:focus-visible img{outline:2px solid var(--ds-accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.page-home .discord-demo .ds-expand img{transition:none}}
+
+.page-home .discord-demo [data-demo-pane] .ds-expand img{transform-origin:50% 12%}
+</style></head>
 <body class="page-roadmap">
-<header class="public-topbar"><a class="public-brand" href="./index.html" aria-label="Elancag — головна"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%235865f2%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Segoe UI,Arial,sans-serif%22 font-size=%2248%22 font-weight=%22700%22 fill=%22%23fff%22%3Ee%3C/text%3E%3C/svg%3E" alt="">Elancag</a><button type="button" class="public-menu-toggle" aria-expanded="false" aria-controls="public-menu-panel" aria-label="Меню сайту"><span aria-hidden="true"></span></button><div class="public-menu-panel" id="public-menu-panel"><nav class="public-links" aria-label="Сторінки сайту"><a href="./index.html" class="public-home">Головна</a><a href="./docs.html">Документація</a><a href="./roadmap.html" aria-current="page">Плани</a><a href="./news.html">Новини</a></nav></div><div class="language-control" data-language-control></div><a class="public-invite" data-discord-invite href="https://discord.com/oauth2/authorize?client_id=717768426377969806&amp;permissions=8&amp;scope=bot%20applications.commands" aria-label="Додати бота"><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg></a></header>
+<header class="public-topbar"><a class="public-brand" href="./index.html" aria-label="Elancag — головна"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%235865f2%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Segoe UI,Arial,sans-serif%22 font-size=%2248%22 font-weight=%22700%22 fill=%22%23fff%22%3Ee%3C/text%3E%3C/svg%3E" alt="">Elancag</a><button type="button" class="public-menu-toggle" aria-expanded="false" aria-controls="public-menu-panel" aria-label="Меню сайту"><span aria-hidden="true"></span></button><div class="public-menu-panel" id="public-menu-panel"><nav class="public-links" aria-label="Сторінки сайту"><a href="./index.html" class="public-home">Головна</a><a href="./docs.html">Документація</a><a href="./roadmap.html" aria-current="page">Плани</a><a href="./news.html">Новини</a><a class="ds-panel" href="https://panel.elancag.ru/">Вебпанель</a></nav></div><div class="language-control" data-language-control></div><a class="public-invite" data-discord-invite href="https://discord.com/oauth2/authorize?client_id=717768426377969806&amp;permissions=8&amp;scope=bot%20applications.commands" aria-label="Додати бота"><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg></a></header>
 
 
 
@@ -1086,15 +1227,133 @@ body :is(.brand .mark,.public-topbar .public-invite,.reply-preview b,.discord-de
     <p class="hero-sub">Доступні функції, закрите тестування й плани.</p>
   </div>
 
-<nav class="roadmap-nav" aria-label="Розділи плану"><a href="#available">Доступно</a><a href="#in-progress">Тестування й плани</a><a href="#ideas">Ідеї</a></nav><div class="board"><section class="col col--now" id="available"><div class="col-header"><div class="col-dot"></div><span class="col-title">Уже доступно</span><span class="col-count">2</span></div><div class="col-body">
-<article class="card"><div class="card-top"><span class="card-title">Рейтинг учасників</span></div><p class="card-desc">XP за повідомлення й голос, рівні, окремі лічильники активності, профілі PNG та компактний топ 10.</p><div class="card-tags"><span class="tag-pill tp-muted">XP</span><span class="tag-pill tp-muted">Активність</span></div></article>
-
-<article class="card"><div class="card-top"><span class="card-title">Події</span></div><p class="card-desc">Оголошення із записом через реакції, лімітом місць і сповіщеннями в приватних повідомленнях. Власник може схвалювати заявки в приватній гілці й керувати налаштуваннями з панелі.</p><div class="card-tags"><span class="tag-pill tp-muted">Події</span></div></article></div></section><section class="col col--plan" id="in-progress"><div class="col-header"><div class="col-dot"></div><span class="col-title">Заплановані поліпшення</span><span class="col-count">2</span></div><div class="col-body"><article class="card"><div class="card-top"><span class="card-title">Тимчасові голосові канали</span></div><p class="card-desc">Створення тимчасових голосових каналів та керування правами й налаштуваннями. Заплановано подальші тести.</p><div class="card-tags"><span class="tag-pill tp-muted">Голос</span></div></article><article class="card"><div class="card-top"><span class="card-title">Інструменти модерації</span></div><p class="card-desc">Попередження й керування учасниками через команди. Перенесено з попереднього плану без визначеної дати.</p><div class="card-tags"><span class="tag-pill tp-muted">Модерація</span></div></article></div></section><section class="col col--far" id="ideas"><div class="col-header"><div class="col-dot"></div><span class="col-title">Ідеї на майбутнє</span><span class="col-count">2</span></div><div class="col-body"><article class="card"><div class="card-top"><span class="card-title">Музична інтеграція</span></div><p class="card-desc">Музика в голосових каналах. Вивчаємо можливості, публічний запуск ще не анонсовано.</p><div class="card-tags"><span class="tag-pill tp-muted">Музика</span></div></article><article class="card"><div class="card-top"><span class="card-title">Масове видалення повідомлень</span></div><p class="card-desc">Видалення групи повідомлень однією командою з перевіркою прав. Заплановано тестування.</p></article></div></section></div><!-- /.board -->
+<nav class="roadmap-nav" aria-label="Розділи плану"><a href="#available">Доступно</a><a href="#in-progress">Тестування й плани</a><a href="#ideas">Ідеї</a></nav><div class="board"><section class="col col--now" id="available"><div class="col-header"><div class="col-dot"></div><span class="col-title">Уже доступно</span><span class="col-count">5</span></div><div class="col-body"><article class="card"><div class="card-top"><span class="card-title">Рейтинг учасників</span></div><p class="card-desc">XP за повідомлення й голос, рівні, окремі лічильники активності, профілі PNG та компактний топ 10.</p><div class="card-tags"><span class="tag-pill tp-muted">XP</span><span class="tag-pill tp-muted">Активність</span></div></article>
+<article class="card"><div class="card-top"><span class="card-title">Події</span></div><p class="card-desc">Оголошення із записом через реакції, лімітом місць і сповіщеннями в приватних повідомленнях. Власник може схвалювати заявки в приватній гілці й керувати налаштуваннями з панелі.</p><div class="card-tags"><span class="tag-pill tp-muted">Події</span></div></article>
+<article class="card"><div class="card-top"><span class="card-title">Тимчасові кімнати</span></div><p class="card-desc">Створюйте голосову кімнату під час входу й керуйте доступом.</p></article>
+<article class="card"><div class="card-top"><span class="card-title">Значки</span></div><p class="card-desc">Призначайте звання та показуйте їх у профілі.</p></article>
+<article class="card"><div class="card-top"><span class="card-title">Привітання</span></div><p class="card-desc">Вітайте нових учасників повідомленням і карткою.</p></article></div></section><section class="col col--plan" id="in-progress"><div class="col-header"><div class="col-dot"></div><span class="col-title">Заплановані поліпшення</span><span class="col-count">2</span></div><div class="col-body"><article class="card"><div class="card-top"><span class="card-title">Elancag Lab</span></div><p class="card-desc">Журнал Discord, вибір мови відповідей і тема Sakura доступні в Elancag Lab.</p></article>
+<article class="card"><div class="card-top"><span class="card-title">Інструменти модерації</span></div><p class="card-desc">Попередження й керування учасниками через команди. Перенесено з попереднього плану без визначеної дати.</p><div class="card-tags"><span class="tag-pill tp-muted">Модерація</span></div></article></div></section><section class="col col--far" id="ideas"><div class="col-header"><div class="col-dot"></div><span class="col-title">Ідеї на майбутнє</span><span class="col-count">2</span></div><div class="col-body"><article class="card"><div class="card-top"><span class="card-title">Музична інтеграція</span></div><p class="card-desc">Музика в голосових каналах. Вивчаємо можливості, публічний запуск ще не анонсовано.</p><div class="card-tags"><span class="tag-pill tp-muted">Музика</span></div></article>
+<article class="card"><div class="card-top"><span class="card-title">Масове видалення повідомлень</span></div><p class="card-desc">Видалення групи повідомлень однією командою з перевіркою прав. Заплановано тестування.</p></article></div></section></div><!-- /.board -->
 
 
 </div><!-- /.wrap -->
 
 
 
-</body>
+<script>(function enhance(t){
+ const one=(s,root=document)=>root.querySelector(s);
+ const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
+ const make=(tag,cls,label)=>{
+   const el=document.createElement(tag);el.className=cls;if(label)el.textContent=label;
+   if(tag==='button')el.type='button';
+   return el;
+ };
+ const content=one('main,.page-docs .hero,.page-roadmap .hero');
+ if(content && !one('.news-skip')){
+   content.id ||= 'main';content.tabIndex=-1;
+   const skip=make('a','ds-skip',t[0]);skip.href='#'+content.id;document.body.prepend(skip);
+ }
+ function tabs(names,onChange){
+   const el=make('div','ds-tabs');
+   names.forEach((name,i)=>{
+     const btn=make('button','',name);
+     btn.setAttribute('aria-pressed',String(i===0));
+     btn.onclick=()=>{all('button',el).forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));onChange(i)};
+     el.append(btn);
+   });
+   return el;
+ }
+ const demo=one('.discord-demo');
+ if(demo){
+   const cmd=one('.invocation span',demo),box=one('.embed',demo);
+   const actions=all('button',demo);
+   const panes=[box];
+   for(const [name,rows] of [['hovver',['52 180 XP · '+t[19]+' 2021']], [t[20],[t[21],t[35]+' · '+t[36],'✓ '+t[22]+'   •   ? '+t[23]+'   •   × '+t[24]]]]){
+     const pane=make('div','embed');pane.dataset.demoPane='';pane.hidden=true;
+     pane.append(make('strong','',name));
+     for(const row of rows)pane.append(make('p','',row));
+     const art=one('#demo-images').content.children[panes.length-1].cloneNode();
+     art.className='demo-art';pane.append(art);demo.append(pane);panes.push(pane)
+   }
+   demo.prepend(tabs(t.slice(13,16),i=>{
+     cmd.textContent=['/rank top','/profile','/event create'][i];
+     panes.forEach((el,k)=>el.hidden=k!==i);
+     actions.forEach(el=>el.hidden=i!==0);
+   }));
+   let zoomed;
+   function collapse(){
+     if(!zoomed)return;
+     zoomed.setAttribute('aria-pressed','false');
+     zoomed=null;
+   }
+   function dismiss(e){
+     if(zoomed&&!zoomed.contains(e.target))collapse();
+   }
+   document.addEventListener('pointerdown',dismiss,true);
+   document.addEventListener('click',dismiss,true);
+   document.addEventListener('focusin',dismiss);
+   document.addEventListener('keydown',e=>{if(e.key==='Escape')collapse()});
+   window.addEventListener('scroll',collapse,{passive:true});
+   window.addEventListener('resize',collapse);
+   for(const img of all('.embed img',demo)){
+     if(!img.classList.contains('demo-art')){img.width=1200;img.height=364;}
+     const expand=make('button','ds-expand');expand.setAttribute('aria-pressed','false');
+     expand.setAttribute('aria-label',t[16]+' · '+img.alt);
+     img.replaceWith(expand);expand.append(img);
+     expand.onclick=()=>{
+       if(zoomed===expand)return collapse();
+       collapse();
+       const {left,right,width}=expand.getBoundingClientRect();
+       const room=Math.min(left,document.documentElement.clientWidth-right)-10;
+       expand.style.setProperty('--zoom',Math.max(1,Math.min(1.48,1+2*room/width)));
+       zoomed=expand;
+       expand.setAttribute('aria-pressed','true');
+     };
+   }
+   const av=one('.bot-avatar');av.width=av.height=29;
+ }
+ const news=all('.news-entry');
+ if(news.length){
+   const filter=tabs(t.slice(9,12),i=>news.forEach(a=>a.hidden=i!==0&&i!==(/welcome-public|rooms-badges-public/.test(a.id)?1:2)));
+   news[0].before(filter);
+   for(const a of news){
+     const paragraphs=all(':scope > p',a).slice(1),link=one('.news-panel-link',a);
+     if(link){link.append(make('span','',t[2]));link.setAttribute('aria-label',t[2])}
+     if(paragraphs.length){
+       const details=make('details','ds-more');
+       details.append(make('summary','',t[12]),...paragraphs);
+       if(link)a.insertBefore(details,link);else a.append(details);
+       if(location.hash==='#'+a.id)details.open=true;
+     }
+   }
+ }
+ if(!document.body.classList.contains('page-docs'))return;
+ const hero=one('.hero'),search=make('input','ds-search'),results=make('div','ds-results');
+ search.type='search';search.id='guide-search';search.placeholder=t[4];search.setAttribute('aria-label',t[4]);
+ results.setAttribute('aria-live','polite');hero.append(search,results);
+ const entries=all('.cmd-card[id],section[id]').map(el=>({el,title:one('.cmd-name,h2',el)?.textContent.trim(),text:el.textContent.toLowerCase()})).filter(x=>x.title);
+ search.oninput=()=>{
+   const q=search.value.trim().toLowerCase();results.replaceChildren();if(!q)return;
+   for(const {el,title} of entries.filter(x=>x.text.includes(q)).sort((a,b)=>Number(b.title.toLowerCase().includes(q))-Number(a.title.toLowerCase().includes(q)))){
+     const a=make('a','',title);a.href='#'+el.id;
+     a.onclick=()=>{const btn=el.matches('.cmd-card')?one('.cmd-header',el):null;if(btn&&!el.classList.contains('open'))btn.click();el.tabIndex=-1;el.focus();};
+     results.append(a);
+   }
+   if(!results.children.length)results.textContent=t[7];
+ };
+ search.onkeydown=e=>{if(e.key==='Enter')one('a',results)?.click()};
+ for(const el of all('.usage-cmd')){
+   const text=el.textContent.split(/\s+[—–]\s+/)[0].trim();
+   const btn=make('button','ds-copy',t[5]);btn.setAttribute('aria-label',t[5]+' '+text);
+   btn.onclick=async()=>{
+     try{await navigator.clipboard.writeText(text);btn.textContent=t[6]}
+     catch{const range=document.createRange();range.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(range);btn.textContent='Ctrl + C'}
+     setTimeout(()=>btn.textContent=t[5],1600);
+   };
+   el.after(btn);
+ }
+ for(const section of all('.content section')){
+   const a=make('a','ds-top',t[8]);a.href='#guide-search';section.append(a)
+ }
+})(["До вмісту","Вебпанель","Відкрити панель","Додати бота","Пошук команд і розділів","Копіювати","Скопійовано","Нічого не знайдено. Спробуйте /rank або /help.","До пошуку","Усі","Бот","Сайт і панель","Докладніше","Рейтинг","Профіль","Подія","Збільшити зображення","Закрити","Рівень","Учасник з","Ігровий вечір","Сьогодні о 19:00","Піду","Можливо","Не піду","Лише в Elancag Lab","Тимчасові кімнати","Створюйте голосову кімнату під час входу й керуйте доступом.","Значки","Призначайте звання та показуйте їх у профілі.","Привітання","Вітайте нових учасників повідомленням і карткою.","Журнал Discord, вибір мови відповідей і тема Sakura доступні в Elancag Lab.","Команди й системи","Вибрати команду для копіювання","Голосовий канал","Ігрова","Швидкий старт"])</script></body>
 </html>
