@@ -1071,6 +1071,38 @@ body .news-entry .ds-more>summary{min-height:44px;box-sizing:border-box}
 @media(prefers-reduced-motion:reduce){.page-home .discord-demo .ds-expand img{transition:none}}
 
 .page-home .discord-demo [data-demo-pane] .ds-expand img{transform-origin:50% 12%}
+
+@media (prefers-reduced-motion:no-preference){
+  .lit-card {position:relative;transition:--el-beam .18s ease-out;--el-beam:var(--beam-strength,0)}
+  .lit-card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+    background:radial-gradient(210px circle at var(--beam-x) var(--beam-y),rgba(145,208,255,calc(.095 * var(--el-beam))),transparent);
+  }
+  .ds-tabs button svg, #nav a svg {
+    transition:transform .32s ease-out;
+    transform-origin:center;
+  }
+  .ds-tabs button:is(:hover,:focus-visible) svg,
+  #nav a:is(:hover,:focus-visible) svg {transform:scale(1.075)}
+}
+.ds-tabs button svg{flex:none;vertical-align:middle;margin-inline-end:5px}
+.discord-demo .invocation span{display:inline-block}
+body .discord-demo :is(.sample-style,.sample-time){margin:12px 0 0;padding-top:10px;border-top:1px solid #ffffff24;align-items:center}
+body .discord-demo .ds-tabs[hidden]{display:none}
+.discord-demo :is(.sample-style,.sample-time) small{margin-inline-end:auto;color:#c5cfdf;font-size:13px}
+body .discord-demo .ds-tabs button{min-height:44px;padding-inline:9px}
+@media(max-width:540px){
+  body .discord-demo .ds-tabs button{flex:auto;padding-inline:5px}
+  .discord-demo .ds-tabs button svg{display:none}
+  .discord-demo .ds-tabs small{width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ds-tabs button{transition:background-color .15s,color .15s}
+  .ds-more[open] p{animation:el-show .16s ease-out}
+  @keyframes el-show{from{opacity:.5;transform:translateY(-3px)}}
+}
+
+@property --el-beam{syntax:"<number>";inherits:true;initial-value:0}
 </style></head>
 <body data-news-archive>
 <a class="news-skip" href="#news">Перейти до новин</a>
@@ -1151,6 +1183,40 @@ body .news-entry .ds-more>summary{min-height:44px;box-sizing:border-box}
         </article>
 </main>
 <script>(function enhance(t){
+function trackGlow(selector){
+  const enabled=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  let frame=0,active;
+  function clear(){
+    cancelAnimationFrame(frame);
+    frame=0;
+    active?.style.setProperty('--beam-strength','0');
+    active=null;
+  }
+  enabled.addEventListener('change',clear);
+  document.addEventListener('pointermove',event=>{
+    if(!enabled.matches)return;
+    cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(()=>{
+      frame=0;
+      const card=event.target.closest(selector);
+      if(card!==active)clear();
+      if(!card)return;
+      active=card;
+      const bounds=card.getBoundingClientRect();
+      card.style.setProperty('--beam-x',event.clientX-bounds.left+'px');
+      card.style.setProperty('--beam-y',event.clientY-bounds.top+'px');
+      // Ramp up over the first 28px so crossing a border never flashes.
+      const distance=Math.min(event.clientX-bounds.left,bounds.right-event.clientX,
+        event.clientY-bounds.top,bounds.bottom-event.clientY);
+      card.classList.add('lit-card');
+      card.style.setProperty('--beam-strength',String(Math.max(0,Math.min(1,distance/28))));
+    });
+  },{passive:true});
+  document.documentElement.addEventListener('pointerleave',clear);
+  window.addEventListener('scroll',clear,true);
+}
+ trackGlow('.discord-demo,.news-entry,.cmd-card,.col-body .card');
+ const icons=['M4 20V12H8V20ZM10 20V4H14V20ZM16 20V8H20V20Z','M16 8A4 4 0 1 1 8 8A4 4 0 1 1 16 8M4 21C4 13 20 13 20 21','M4 6H20V21H4ZM4 11H20M8 3V8M16 3V8'];
  const one=(s,root=document)=>root.querySelector(s);
  const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
  const make=(tag,cls,label)=>{
@@ -1167,6 +1233,9 @@ body .news-entry .ds-more>summary{min-height:44px;box-sizing:border-box}
    const el=make('div','ds-tabs');
    names.forEach((name,i)=>{
      const btn=make('button','',name);
+     if(names[0]===t[13]||names[0]===t[9]){
+       btn.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>');
+     }
      btn.setAttribute('aria-pressed',String(i===0));
      btn.onclick=()=>{all('button',el).forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));onChange(i)};
      el.append(btn);
@@ -1185,10 +1254,57 @@ body .news-entry .ds-more>summary{min-height:44px;box-sizing:border-box}
      const art=one('#demo-images').content.children[panes.length-1].cloneNode();
      art.className='demo-art';pane.append(art);demo.append(pane);panes.push(pane)
    }
+   const [label,winter,classic,time]=({
+     ru:['Оформление ответа','Зимнее','Классика','Начало'],
+     en:['Reply style','Winter','Classic','Start'],
+     de:['Antwortstil','Winter','Klassisch','Beginn'],
+     uk:['Стиль відповіді','Зимовий','Класика','Початок']
+   })[document.documentElement.lang.split('-')[0]];
+   const motion=matchMedia('(prefers-reduced-motion: reduce)');
+   function reveal(pane,typing=false){
+     if(motion.matches)return;
+     for(const el of [cmd,...panes])el.getAnimations().filter(a=>a.id==='reply').forEach(a=>a.cancel());
+     if(typing)cmd.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],
+       {id:'reply',duration:260,easing:'steps('+cmd.textContent.length+')'});
+     pane.animate([{opacity:.18,transform:'translateY(4px)'},{opacity:1,transform:'none'}],
+       {id:'reply',duration:170,delay:typing?240:0,fill:'backwards',easing:'ease-out'});
+   }
+   const late=one('#demo-images').content.children[2].cloneNode();
+   const eventImage=one('img',panes[2]);
+   const images=[...all('.embed img',demo),late];
+   function swap(a,b,key){
+     const tmp=a.getAttribute(key);a.setAttribute(key,b.getAttribute(key));b.setAttribute(key,tmp);
+   }
+   const times=tabs(['19:00','21:00'],i=>{
+     if(Number(times.dataset.late||0)===i)return;
+     times.dataset.late=i;
+     for(const key of ['src','data-other'])swap(eventImage,late,key);
+     const when=one('p',panes[2]);
+     when.textContent=when.textContent.replace(/(19|21):00/,i?'21:00':'19:00');
+     reveal(panes[2]);
+   });
+   times.classList.add('sample-time');times.prepend(make('small','',time));times.hidden=true;
+   demo.append(times);
+   let other=false;
+   const themes=tabs(demo.dataset.style==='winter'?[winter,classic]:[classic,winter],i=>{
+     if(Boolean(i)===other)return;
+     other=Boolean(i);
+     for(const img of images){
+       const src=img.getAttribute('src');img.src=img.dataset.other;img.dataset.other=src;
+     }
+     reveal(panes.find(p=>!p.hidden));
+   });
+   themes.classList.add('sample-style');
+   themes.prepend(make('small','',label));
+   demo.append(themes);
+   actions.forEach(el=>el.addEventListener('click',()=>reveal(box)));
    demo.prepend(tabs(t.slice(13,16),i=>{
+     times.hidden=i!==2;
+     demo.setAttribute('aria-label','Discord · '+t[13+i]);
      cmd.textContent=['/rank top','/profile','/event create'][i];
      panes.forEach((el,k)=>el.hidden=k!==i);
      actions.forEach(el=>el.hidden=i!==0);
+     reveal(panes[i],true);
    }));
    let zoomed;
    function collapse(){
@@ -1220,6 +1336,7 @@ body .news-entry .ds-more>summary{min-height:44px;box-sizing:border-box}
        expand.setAttribute('aria-pressed','true');
      };
    }
+   reveal(box,true);
    const av=one('.bot-avatar');av.width=av.height=29;
  }
  const news=all('.news-entry');
