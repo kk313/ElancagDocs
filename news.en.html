@@ -234,7 +234,7 @@
       if (target.hostname === 'panel.elancag.ru') {
         anchor.href = language.link(target.href);
       } else if (target.origin === location.origin && anchor.getAttribute('href').startsWith('./') &&
-          /\/(?:index|docs|roadmap|news)(?:\.(?:en|de|uk))?\.html$/.test(target.pathname)) {
+          /\/(?:index|docs|roadmap|news|terms|privacy|cookie)(?:\.(?:en|de|uk))?\.html$/.test(target.pathname)) {
         target.pathname = target.pathname.replace(/(?:\.(?:en|de|uk))?\.html$/,preferred === 'ru' ? '.html' : '.'+preferred+'.html');
         anchor.href = language.link(target.href);
       }
@@ -1103,6 +1103,28 @@ body .discord-demo .ds-tabs button{min-height:44px;padding-inline:9px}
 }
 
 @property --el-beam{syntax:"<number>";inherits:true;initial-value:0}
+</style><style data-legal>.legal-footer,.legal-reader{box-sizing:border-box;font:16px/1.65 "Segoe UI",system-ui,sans-serif;color:#dce7f7;overflow-wrap:anywhere;position:relative}
+.legal-footer{clear:both;width:100%;margin-top:48px;padding:20px 16px 32px;border-top:1px solid #90b8e22e;background:#0d1829aa}
+.page-docs .legal-footer{margin-top:0}
+body .public-topbar a.public-brand{border-radius:999px;padding:5px 10px 5px 5px;margin-inline-start:-5px}
+.legal-footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:0 28px}
+.legal-footer a,.legal-reader a{color:#b9dafb;text-underline-offset:4px}
+.legal-footer a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none}
+.legal-footer a[aria-current],.legal-footer a:hover,.legal-reader a:hover{color:white;text-decoration:underline}
+:is(.legal-reader,.legal-footer) a:focus-visible{outline:2px solid #9de7ff;outline-offset:3px}
+.legal-reader{width:min(1060px,100% - 40px);margin:clamp(36px,6vw,84px) auto}
+.legal-reader>header{border-bottom:1px solid #9dbbe43d;padding-bottom:24px;margin-bottom:32px}
+.legal-reader>header span{color:#9fe2ff;font-size:14px;font-variant-numeric:tabular-nums}
+.legal-reader h1{font-size:clamp(30px,4.5vw,56px);letter-spacing:-.04em;line-height:1.12;margin:12px 0;color:#f4faff;hyphens:auto}
+.legal-reader p{margin:8px 0;color:#c5d3e6}
+.legal-grid{display:grid;grid-template-columns: minmax(210px,28%) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
+.legal-grid nav{align-self:start;position:sticky;top:92px;max-height:calc(100vh - 116px);overflow:auto;border-left:2px solid #80d5f3;padding:4px 16px;font-size:15px}
+.legal-grid ol{margin:8px 0 0;padding-left:22px;color:#8eb3d6}
+.legal-grid nav a{display:block;padding:6px 0;text-decoration:none}
+.legal-grid section{scroll-margin-top:100px;margin:0 0 36px}
+.legal-grid h2{margin:0 0 12px;color:#f1f7ff;line-height:1.25;font-size:23px}
+.legal-grid section:target h2{color:#99e5ff}
+@media(max-width:760px){.legal-grid{grid-template-columns:minmax(0,1fr)}.legal-grid nav{position:static;max-height:none}.legal-footer nav{flex-direction:column;align-items:center}.legal-grid nav a{padding:10px 0}}
 </style></head>
 <body data-news-archive>
 <a class="news-skip" href="#news">Skip to news</a>
@@ -1382,5 +1404,5 @@ function trackGlow(selector){
  for(const section of all('.content section')){
    const a=make('a','ds-top',t[8]);a.href='#guide-search';section.append(a)
  }
-})(["Skip to content","Dashboard","Open dashboard","Add bot","Search commands and sections","Copy","Copied","No results. Try /rank or /help.","Back to search","All","Bot","Website and dashboard","Read more","Ranking","Profile","Event","Enlarge image","Close","Level","Member since","Game night","Today at 19:00","Going","Maybe","Not going","Elancag Lab only","Temporary rooms","Create a voice room on entry and control access.","Badges","Award titles and display them on profiles.","Welcome messages","Greet new members with a message and a card.","Discord logging, reply language selection and Sakura are available in Elancag Lab.","Commands and systems","Select command to copy","Voice channel","Games","Quick start"])</script></body>
+})(["Skip to content","Dashboard","Open dashboard","Add bot","Search commands and sections","Copy","Copied","No results. Try /rank or /help.","Back to search","All","Bot","Website and dashboard","Read more","Ranking","Profile","Event","Enlarge image","Close","Level","Member since","Game night","Today at 19:00","Going","Maybe","Not going","Elancag Lab only","Temporary rooms","Create a voice room on entry and control access.","Badges","Award titles and display them on profiles.","Welcome messages","Greet new members with a message and a card.","Discord logging, reply language selection and Sakura are available in Elancag Lab.","Commands and systems","Select command to copy","Voice channel","Games","Quick start"])</script><footer class="legal-footer"><nav aria-label="Legal"><a href="./terms.en.html">Terms of use</a><a href="./privacy.en.html">Privacy policy</a><a href="./cookie.en.html">Cookies and browser storage</a></nav></footer></body>
 </html>

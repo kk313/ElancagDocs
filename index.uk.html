@@ -240,7 +240,7 @@ try {
       if (target.hostname === 'panel.elancag.ru') {
         anchor.href = language.link(target.href);
       } else if (target.origin === location.origin && anchor.getAttribute('href').startsWith('./') &&
-          /\/(?:index|docs|roadmap|news)(?:\.(?:en|de|uk))?\.html$/.test(target.pathname)) {
+          /\/(?:index|docs|roadmap|news|terms|privacy|cookie)(?:\.(?:en|de|uk))?\.html$/.test(target.pathname)) {
         target.pathname = target.pathname.replace(/(?:\.(?:en|de|uk))?\.html$/,preferred === 'ru' ? '.html' : '.'+preferred+'.html');
         anchor.href = language.link(target.href);
       }
@@ -1318,6 +1318,28 @@ body .discord-demo .ds-tabs button{min-height:44px;padding-inline:9px}
 }
 
 @property --el-beam{syntax:"<number>";inherits:true;initial-value:0}
+</style><style data-legal>.legal-footer,.legal-reader{box-sizing:border-box;font:16px/1.65 "Segoe UI",system-ui,sans-serif;color:#dce7f7;overflow-wrap:anywhere;position:relative}
+.legal-footer{clear:both;width:100%;margin-top:48px;padding:20px 16px 32px;border-top:1px solid #90b8e22e;background:#0d1829aa}
+.page-docs .legal-footer{margin-top:0}
+body .public-topbar a.public-brand{border-radius:999px;padding:5px 10px 5px 5px;margin-inline-start:-5px}
+.legal-footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:0 28px}
+.legal-footer a,.legal-reader a{color:#b9dafb;text-underline-offset:4px}
+.legal-footer a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none}
+.legal-footer a[aria-current],.legal-footer a:hover,.legal-reader a:hover{color:white;text-decoration:underline}
+:is(.legal-reader,.legal-footer) a:focus-visible{outline:2px solid #9de7ff;outline-offset:3px}
+.legal-reader{width:min(1060px,100% - 40px);margin:clamp(36px,6vw,84px) auto}
+.legal-reader>header{border-bottom:1px solid #9dbbe43d;padding-bottom:24px;margin-bottom:32px}
+.legal-reader>header span{color:#9fe2ff;font-size:14px;font-variant-numeric:tabular-nums}
+.legal-reader h1{font-size:clamp(30px,4.5vw,56px);letter-spacing:-.04em;line-height:1.12;margin:12px 0;color:#f4faff;hyphens:auto}
+.legal-reader p{margin:8px 0;color:#c5d3e6}
+.legal-grid{display:grid;grid-template-columns: minmax(210px,28%) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
+.legal-grid nav{align-self:start;position:sticky;top:92px;max-height:calc(100vh - 116px);overflow:auto;border-left:2px solid #80d5f3;padding:4px 16px;font-size:15px}
+.legal-grid ol{margin:8px 0 0;padding-left:22px;color:#8eb3d6}
+.legal-grid nav a{display:block;padding:6px 0;text-decoration:none}
+.legal-grid section{scroll-margin-top:100px;margin:0 0 36px}
+.legal-grid h2{margin:0 0 12px;color:#f1f7ff;line-height:1.25;font-size:23px}
+.legal-grid section:target h2{color:#99e5ff}
+@media(max-width:760px){.legal-grid{grid-template-columns:minmax(0,1fr)}.legal-grid nav{position:static;max-height:none}.legal-footer nav{flex-direction:column;align-items:center}.legal-grid nav a{padding:10px 0}}
 </style></head>
 <body class="page-home">
 <header class="public-topbar"><a class="public-brand" href="./index.html" aria-label="Elancag — головна"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%235865f2%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Segoe UI,Arial,sans-serif%22 font-size=%2248%22 font-weight=%22700%22 fill=%22%23fff%22%3Ee%3C/text%3E%3C/svg%3E" alt="">Elancag</a><button type="button" class="public-menu-toggle" aria-expanded="false" aria-controls="public-menu-panel" aria-label="Меню сайту"><span aria-hidden="true"></span></button><div class="public-menu-panel" id="public-menu-panel"><nav class="public-links" aria-label="Сторінки сайту"><a href="./index.html" aria-current="page">Головна</a><a href="./docs.html">Документація</a><a href="./roadmap.html">Плани</a><a href="./news.html">Новини</a><a class="ds-panel" href="https://panel.elancag.ru/">Вебпанель</a></nav></div><div class="language-control" data-language-control></div><a class="public-invite" data-discord-invite href="https://discord.com/oauth2/authorize?client_id=717768426377969806&amp;permissions=8&amp;scope=bot%20applications.commands" aria-label="Додати бота"><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg></a></header>
@@ -1568,5 +1590,5 @@ function trackGlow(selector){
  for(const section of all('.content section')){
    const a=make('a','ds-top',t[8]);a.href='#guide-search';section.append(a)
  }
-})(["До вмісту","Вебпанель","Відкрити панель","Додати бота","Пошук команд і розділів","Копіювати","Скопійовано","Нічого не знайдено. Спробуйте /rank або /help.","До пошуку","Усі","Бот","Сайт і панель","Докладніше","Рейтинг","Профіль","Подія","Збільшити зображення","Закрити","Рівень","Учасник з","Ігровий вечір","Сьогодні о 19:00","Піду","Можливо","Не піду","Лише в Elancag Lab","Тимчасові кімнати","Створюйте голосову кімнату під час входу й керуйте доступом.","Значки","Призначайте звання та показуйте їх у профілі.","Привітання","Вітайте нових учасників повідомленням і карткою.","Журнал Discord, вибір мови відповідей і тема Sakura доступні в Elancag Lab.","Команди й системи","Вибрати команду для копіювання","Голосовий канал","Ігрова","Швидкий старт"])</script></body>
+})(["До вмісту","Вебпанель","Відкрити панель","Додати бота","Пошук команд і розділів","Копіювати","Скопійовано","Нічого не знайдено. Спробуйте /rank або /help.","До пошуку","Усі","Бот","Сайт і панель","Докладніше","Рейтинг","Профіль","Подія","Збільшити зображення","Закрити","Рівень","Учасник з","Ігровий вечір","Сьогодні о 19:00","Піду","Можливо","Не піду","Лише в Elancag Lab","Тимчасові кімнати","Створюйте голосову кімнату під час входу й керуйте доступом.","Значки","Призначайте звання та показуйте їх у профілі.","Привітання","Вітайте нових учасників повідомленням і карткою.","Журнал Discord, вибір мови відповідей і тема Sakura доступні в Elancag Lab.","Команди й системи","Вибрати команду для копіювання","Голосовий канал","Ігрова","Швидкий старт"])</script><footer class="legal-footer"><nav aria-label="Документи"><a href="./terms.uk.html">Умови використання</a><a href="./privacy.uk.html">Політика конфіденційності</a><a href="./cookie.uk.html">Файли cookie та дані браузера</a></nav></footer></body>
 </html>
